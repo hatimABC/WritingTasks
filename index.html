@@ -1,0 +1,3624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WritingLab — Beginner Paragraph Writing Workshop</title>
+  <style>
+    :root {
+      --bg-page: #f4f6fb;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-cream: #faf9f5;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-light: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --primary: #4338ca;
+      --primary-hover: #3730a3;
+      --primary-soft: #eef2ff;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --emerald: #047857;
+      --emerald-soft: #ecfdf5;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --rose: #be123c;
+      --rose-soft: #fff1f2;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, select, input, textarea {
+      font-family: inherit;
+    }
+
+    /* ================= HEADER ================= */
+    .app-header {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-light);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #4338ca, #0d9488);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+
+    .goal-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid #99f6e4;
+    }
+
+    .brand-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .mode-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mode-btn {
+      min-height: 40px;
+      padding: 8px 14px;
+      border: none;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      background: transparent;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .mode-btn:hover {
+      color: var(--text-main);
+    }
+
+    .mode-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .badge-count {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    /* ================= MAIN CONTAINER & WORKSHOP LAYOUT ================= */
+    .app-main {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 18px 16px 40px;
+      flex: 1;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .workshop-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* MOBILE & TABLET (< 900px): All 10 Topics Visible Above Workspace */
+    .mobile-topics-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mobile-topics-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mobile-topics-label {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+    }
+
+    .mobile-topic-select {
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      max-width: 100%;
+    }
+
+    /* Wrapping grid/flex-wrap list ensuring Topics 1..10 are ALL visible & tappable */
+    .mobile-topics-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mobile-topic-chip {
+      min-height: 40px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.14s ease;
+    }
+
+    .mobile-topic-chip:hover {
+      background: var(--primary-soft);
+      border-color: #a5b4fc;
+    }
+
+    .mobile-topic-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .topic-num-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 5px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(15, 23, 42, 0.08);
+    }
+
+    .mobile-topic-chip.active .topic-num-pill,
+    .sidebar-topic-btn.active .topic-num-pill {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    /* DESKTOP SIDEBAR (>= 900px): 280px wide, all 10 topics visible & scrollable */
+    .desktop-sidebar {
+      display: none;
+    }
+
+    @media (min-width: 900px) {
+      .mobile-topics-panel {
+        display: none;
+      }
+
+      .workshop-shell {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 20px;
+      }
+
+      .desktop-sidebar {
+        display: block;
+        width: 280px;
+        flex-shrink: 0;
+        position: sticky;
+        top: 78px;
+        background: var(--bg-card);
+        border: 1px solid var(--border-light);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-sm);
+        max-height: calc(100vh - 90px);
+        overflow-y: auto;
+        padding: 12px 12px 24px 12px;
+      }
+
+      .workspace-column {
+        flex: 1;
+        min-width: 0;
+      }
+    }
+
+    .sidebar-header {
+      padding: 4px 6px 10px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sidebar-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .sidebar-progress {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--teal);
+    }
+
+    .sidebar-topic-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* Compact padding so all 10 topics fit comfortably in view on standard desktop screens */
+    .sidebar-topic-btn {
+      width: 100%;
+      text-align: left;
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: all 0.14s ease;
+    }
+
+    .sidebar-topic-btn:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border-light);
+    }
+
+    .sidebar-topic-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sidebar-topic-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .sidebar-topic-name {
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .saved-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #10b981;
+      flex-shrink: 0;
+    }
+
+    .sidebar-topic-btn.active .saved-dot {
+      background: #6ee7b7;
+    }
+
+    /* ================= WORKSPACE CARDS & CONTROLS ================= */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+
+    .topic-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .topic-meta-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .badge-indigo {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge-saved {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 8px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+
+    .topic-main-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .topic-nav-arrows {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* 6-Stage Stepper Grid */
+    .stage-stepper {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .stage-stepper {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (min-width: 1120px) {
+      .stage-stepper {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+
+    .stage-tab-btn {
+      min-height: 52px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      transition: all 0.14s ease;
+    }
+
+    .stage-tab-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .stage-tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .stage-tab-btn.completed:not(.active) {
+      background: var(--emerald-soft);
+      border-color: #a7f3d0;
+      color: #065f46;
+    }
+
+    .stage-step-num {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+
+    .stage-step-name {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 44px;
+      padding: 9px 16px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.14s ease;
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-teal {
+      background: var(--teal);
+      color: #ffffff;
+    }
+
+    .btn-teal:hover:not(:disabled) {
+      background: #115e59;
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      color: #ffffff;
+    }
+
+    .btn-emerald:hover:not(:disabled) {
+      background: #065f46;
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #e2e8f0;
+    }
+
+    .btn-amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: #fde68a;
+    }
+
+    .btn-amber:hover:not(:disabled) {
+      background: #fef3c7;
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 5px 11px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    /* Stage Footer Navigation */
+    .stage-footer-nav {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Grids & Cards inside Stages */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 680px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .rule-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .example-wrong {
+      background: var(--rose-soft);
+      border: 1px solid #fecdd3;
+      color: #881337;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    .example-right {
+      background: var(--emerald-soft);
+      border: 1px solid #a7f3d0;
+      color: #064e3b;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    /* Sample Answer Panel */
+    .sample-answer-panel {
+      background: var(--teal-soft);
+      border: 1px solid #99f6e4;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .sample-answer-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .sample-answer-text {
+      background: #ffffff;
+      border: 1px solid #ccfbf1;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 15px;
+      line-height: 1.65;
+      color: #0f172a;
+    }
+
+    /* Quiz options */
+    .quiz-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 680px) {
+      .quiz-options {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .quiz-opt-btn {
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .quiz-opt-btn.correct {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #ffffff;
+    }
+
+    .quiz-opt-btn.wrong {
+      background: var(--rose-soft);
+      border-color: #fda4af;
+      color: #9f1239;
+    }
+
+    /* Word Bank Card */
+    .vocab-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .vocab-word {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .vocab-meaning {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .vocab-example-box {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-style: italic;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Paragraph Structure Columns */
+    .struct-col {
+      border-radius: var(--radius-md);
+      padding: 14px;
+      border: 1px solid var(--border-light);
+    }
+
+    .struct-col.topic-col {
+      background: #eef2ff;
+      border-color: #c7d2fe;
+    }
+
+    .struct-col.body-col {
+      background: #f0fdfa;
+      border-color: #99f6e4;
+    }
+
+    .struct-col.closing-col {
+      background: #fffbeb;
+      border-color: #fde68a;
+    }
+
+    .struct-sent-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: all 0.14s ease;
+    }
+
+    .struct-sent-btn.selected-topic {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .struct-sent-btn.selected-body {
+      background: var(--teal);
+      color: #ffffff;
+      border-color: var(--teal);
+      font-weight: 700;
+    }
+
+    .struct-sent-btn.selected-closing {
+      background: #d97706;
+      color: #ffffff;
+      border-color: #d97706;
+      font-weight: 700;
+    }
+
+    .live-preview-dark {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-top: 18px;
+    }
+
+    /* Hit the Words Tiles */
+    .drop-zone {
+      min-height: 76px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 2px dashed #93c5fd;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .drop-zone.is-correct {
+      border: 2px solid #10b981;
+      background: #ecfdf5;
+    }
+
+    .drop-zone.is-wrong {
+      border: 2px solid #f43f5e;
+      background: #fff1f2;
+    }
+
+    .tile-btn {
+      min-height: 42px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.1s ease;
+    }
+
+    .tile-btn:active {
+      transform: scale(0.96);
+    }
+
+    .tile-placed {
+      background: var(--primary);
+      color: #ffffff;
+      border: 1px solid var(--primary);
+    }
+
+    .tile-pool {
+      background: #ffffff;
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tile-pool:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    /* Rearrange Cards */
+    .rearrange-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      border: 2px solid var(--border-light);
+      margin-bottom: 10px;
+    }
+
+    .rearrange-row.row-correct {
+      background: var(--emerald-soft);
+      border-color: #34d399;
+    }
+
+    .rearrange-row.row-wrong {
+      background: var(--rose-soft);
+      border-color: #fda4af;
+    }
+
+    .rearrange-arrows {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .arrow-btn {
+      min-width: 42px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .arrow-btn:hover:not(:disabled) {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .arrow-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* Writing Area */
+    .vocab-chip-btn {
+      min-height: 36px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .vocab-chip-btn.used {
+      background: var(--emerald-soft);
+      border-color: #34d399;
+      color: #065f46;
+      font-weight: 700;
+    }
+
+    .writing-textarea {
+      width: 100%;
+      min-height: 155px;
+      padding: 16px;
+      border-radius: 14px;
+      border: 2px solid var(--border-strong);
+      background: var(--bg-cream);
+      color: var(--text-main);
+      font-size: 16px;
+      line-height: 1.65;
+      resize: vertical;
+    }
+
+    .writing-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    .word-meter {
+      margin-top: 12px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .meter-neutral { background: #f1f5f9; border-color: #cbd5e1; color: #334155; }
+    .meter-low { background: var(--amber-soft); border-color: #fcd34d; color: #92400e; }
+    .meter-good { background: var(--emerald-soft); border-color: #6ee7b7; color: #065f46; }
+    .meter-high { background: var(--rose-soft); border-color: #fda4af; color: #9f1239; }
+
+    .meter-track {
+      width: 180px;
+      max-width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      overflow: hidden;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+    }
+
+    .meter-fill {
+      height: 100%;
+      transition: width 0.2s ease;
+    }
+
+    /* ================= TECHNICAL SENTENCES ================= */
+    .tech-progress-bar {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .tech-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--teal));
+      transition: width 0.25s ease;
+    }
+
+    .tech-structure-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid #c7d2fe;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .tech-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.15s ease;
+    }
+
+    .tech-card.tech-card-ok {
+      border-color: #6ee7b7;
+      background: #f0fdf4;
+    }
+
+    .tech-word-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tech-pos-badge {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid #99f6e4;
+    }
+
+    .tech-input {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 2px solid var(--border-strong);
+      background: var(--bg-cream);
+      color: var(--text-main);
+      font-size: 15px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .tech-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    .tech-example-panel {
+      background: var(--amber-soft);
+      border: 1px solid #fde68a;
+      color: #78350f;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+    }
+
+    .tech-checks {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .tech-check-item {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+    }
+
+    .tech-check-ok {
+      background: var(--emerald-soft);
+      border-color: #a7f3d0;
+      color: #065f46;
+    }
+
+    .tech-check-bad {
+      background: var(--rose-soft);
+      border-color: #fecdd3;
+      color: #9f1239;
+    }
+
+    /* Toast */
+    .toast-box {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast-msg {
+      padding: 12px 16px;
+      border-radius: 12px;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      background: #1e293b;
+    }
+
+    .toast-msg.success { background: var(--emerald); }
+    .toast-msg.warning { background: #b45309; }
+
+    /* Footer */
+    .app-footer {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-light);
+      padding: 14px 16px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION HEADER -->
+  <header class="app-header no-print">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-logo">WL</div>
+        <div>
+          <div class="brand-title-row">
+            <h1 class="brand-title">WritingLab</h1>
+            <span class="goal-pill">35–45 Words</span>
+          </div>
+          <p class="brand-subtitle">Beginner Paragraph Writing Workshop (10 Topics)</p>
+        </div>
+      </div>
+
+      <nav class="mode-nav" aria-label="Main Sections">
+        <button type="button" class="mode-btn active" id="nav-workshop" onclick="switchMode('workshop')">
+          Topic Workshop
+        </button>
+        <button type="button" class="mode-btn" id="nav-boosters" onclick="switchMode('boosters')">
+          Skill Boosters
+        </button>
+        <button type="button" class="mode-btn" id="nav-tech" onclick="switchMode('tech')">
+          Tech Sentences <span class="badge-count" id="techCountBadge">0/11</span>
+        </button>
+        <button type="button" class="mode-btn" id="nav-portfolio" onclick="switchMode('portfolio')">
+          My Portfolio <span class="badge-count" id="portfolioCountBadge">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <div id="toastContainer" class="toast-box"></div>
+
+  <!-- MAIN CONTENT -->
+  <main class="app-main">
+
+    <!-- ===================================================================== -->
+    <!-- MODE 1: TOPIC WORKSHOP (SIDEBAR ON DESKTOP + WRAPPING GRID ON MOBILE) -->
+    <!-- ===================================================================== -->
+    <section id="view-workshop" class="workshop-shell">
+
+      <!-- MOBILE & TABLET (< 900px): All 10 Topics Visible Above Workspace -->
+      <div class="mobile-topics-panel no-print">
+        <div class="mobile-topics-top">
+          <span class="mobile-topics-label">All 10 Topics (Tap to Choose):</span>
+          <select id="mobileTopicSelect" class="mobile-topic-select" aria-label="Jump to Topic" onchange="selectTopic(Number(this.value))"></select>
+        </div>
+        <div id="mobileTopicWrap" class="mobile-topics-wrap"></div>
+      </div>
+
+      <!-- DESKTOP (>= 900px): Sticky Left Sidebar (280px) with All 10 Topics -->
+      <aside class="desktop-sidebar no-print" aria-label="All 10 Writing Topics">
+        <div class="sidebar-header">
+          <span class="sidebar-title">All 10 Topics</span>
+          <span class="sidebar-progress" id="sidebarSavedSummary">0/10 Saved</span>
+        </div>
+        <div id="desktopTopicList" class="sidebar-topic-list"></div>
+      </aside>
+
+      <!-- RIGHT / MAIN WORKSPACE COLUMN -->
+      <div class="workspace-column">
+
+        <!-- Active Topic Header + 6-Stage Tabs -->
+        <div class="card">
+          <div class="topic-header-bar">
+            <div>
+              <div class="topic-meta-badges">
+                <span class="badge-indigo" id="activeTopicBadge">Topic 1 of 10</span>
+                <span id="activeTopicSavedTag"></span>
+              </div>
+              <h2 class="topic-main-title" id="activeTopicTitle">Personal information</h2>
+            </div>
+
+            <div class="topic-nav-arrows no-print">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="prevTopic()">
+                &larr; Previous Topic
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="nextTopic()">
+                Next Topic &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- 6 Logical Stages Stepper -->
+          <div class="stage-stepper no-print" id="stageStepper"></div>
+        </div>
+
+        <!-- Dynamic Active Stage Content -->
+        <div id="stageContent"></div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODE 2: CREATIVE SKILL BOOSTERS                                       -->
+    <!-- ===================================================================== -->
+    <section id="view-boosters" class="hidden">
+      <div class="card">
+        <span class="badge-indigo">Extra Practice</span>
+        <h2 class="topic-main-title" style="margin-top: 6px;">Skill Boosters Lab</h2>
+        <p style="color: var(--text-muted); font-size: 14px; margin-top: 4px;">
+          Strengthen your beginner writing accuracy with two interactive drills.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border-light);">
+          <button type="button" id="boosterBtn-punctuation" class="btn btn-primary" onclick="switchBoosterTab('punctuation')">
+            1. Punctuation &amp; Capital Fixer (10)
+          </button>
+          <button type="button" id="boosterBtn-linking" class="btn btn-secondary" onclick="switchBoosterTab('linking')">
+            2. Linking Words Lab: and, but, because, also (8)
+          </button>
+        </div>
+      </div>
+
+      <div id="boosterPanel-punctuation">
+        <div class="card" style="background: var(--amber-soft); border-color: #fde68a;">
+          <p style="font-size: 14px; color: #78350f;">
+            <strong>Instructions:</strong> Fix each beginner sentence by adding <strong>CAPITAL letters</strong> at the start, for names/cities, and for <strong>"I"</strong>, plus a <strong>full stop (.)</strong> at the end.
+          </p>
+        </div>
+        <div id="punctuationGrid" class="grid-2"></div>
+      </div>
+
+      <div id="boosterPanel-linking" class="hidden">
+        <div class="card" style="background: var(--primary-soft); border-color: #c7d2fe;">
+          <p style="font-size: 14px; font-weight: 800; color: var(--primary); margin-bottom: 8px;">How to Connect Short Ideas:</p>
+          <div class="grid-2" style="font-size: 13px;">
+            <div style="background: #fff; padding: 10px; border-radius: 10px;">
+              <strong>and</strong> — adds a similar idea (<em>I like pizza <u>and</u> juice.</em>)
+            </div>
+            <div style="background: #fff; padding: 10px; border-radius: 10px;">
+              <strong>but</strong> — shows a contrast (<em>I like football, <u>but</u> I dislike skiing.</em>)
+            </div>
+            <div style="background: #fff; padding: 10px; border-radius: 10px;">
+              <strong>because</strong> — gives a reason (<em>I am happy <u>because</u> it is Friday.</em>)
+            </div>
+            <div style="background: #fff; padding: 10px; border-radius: 10px;">
+              <strong>also</strong> — adds another point (<em>He is kind. He is <u>also</u> funny.</em>)
+            </div>
+          </div>
+        </div>
+        <div id="linkingGrid" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODE 2.5: TECHNICAL VOCABULARY SENTENCE WRITING                       -->
+    <!-- ===================================================================== -->
+    <section id="view-tech" class="hidden">
+      <div class="card">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+          <div>
+            <span class="badge-indigo">Beginner Sentence Practice &bull; 11 Technical Words</span>
+            <h2 class="topic-main-title" style="margin-top: 6px;">Write Simple Sentences: Technical Vocabulary</h2>
+            <p style="color: var(--text-muted); font-size: 14px; margin-top: 4px;">
+              Write <strong>one simple sentence</strong> for each workshop word. Focus on a <strong>CAPITAL letter</strong> at the start, a <strong>full stop (.)</strong> at the end, and correct simple sentence structure.
+            </p>
+          </div>
+          <div class="no-print" style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="checkAllTechSentences()">✓ Check All</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="copyAllTechSentences()">Copy All</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="window.print()">Print</button>
+          </div>
+        </div>
+
+        <div style="margin-top: 14px;">
+          <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--text-muted);">
+            <span>Progress</span>
+            <span id="techProgressLabel">0 of 11 sentences completed</span>
+          </div>
+          <div class="tech-progress-bar">
+            <div id="techProgressFill" class="tech-progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- Simple Sentence Structure Quick Guide -->
+        <div style="margin-top: 16px; padding: 14px; background: var(--primary-soft); border: 1px solid #c7d2fe; border-radius: 12px;">
+          <p style="font-size: 13px; font-weight: 800; color: var(--primary); margin-bottom: 8px;">
+            Simple Sentence Formula (Remember these 3 rules):
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+            <span class="tech-structure-pill">1. Subject (Who/What)</span>
+            <span style="font-weight: 800; color: var(--primary);">+</span>
+            <span class="tech-structure-pill">2. Verb (Action / is / are)</span>
+            <span style="font-weight: 800; color: var(--primary);">+</span>
+            <span class="tech-structure-pill">3. Object / Extra Detail</span>
+            <span style="font-weight: 800; color: var(--primary);">+</span>
+            <span class="tech-structure-pill" style="color: var(--emerald); border-color: #a7f3d0;">Full stop ( . )</span>
+          </div>
+          <p style="font-size: 13px; color: #1e1b4b; margin-top: 10px;">
+            <strong>Example:</strong> <em><u>The worker</u> (Subject) <u>uses</u> (Verb) <u>a micrometer</u> (Object)<u>.</u> (Full stop)</em>
+          </p>
+        </div>
+      </div>
+
+      <div id="techVocabGrid" class="grid-2"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODE 3: MY PORTFOLIO                                                  -->
+    <!-- ===================================================================== -->
+    <section id="view-portfolio" class="hidden">
+      <div class="card" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+        <div>
+          <span class="badge-saved">Saved Work</span>
+          <h2 class="topic-main-title" style="margin-top: 6px;">My Writing Portfolio</h2>
+          <p style="color: var(--text-muted); font-size: 14px; margin-top: 4px;">
+            Review, copy, delete, or print all paragraphs you have saved across the 10 topics.
+          </p>
+        </div>
+        <div class="no-print" style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-primary" onclick="copyAllPortfolio()">Copy All</button>
+          <button type="button" class="btn btn-secondary" onclick="window.print()">Print Portfolio</button>
+        </div>
+      </div>
+
+      <div id="portfolioGrid" class="grid-2"></div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer no-print">
+    <div class="footer-inner">
+      <span><strong>WritingLab</strong> — Interactive Paragraph Writing for Beginners (35–45 Words)</span>
+      <span>Tip: Capital letter at the start &bull; Full stop (.) at the end &bull; Always capitalize <strong>I</strong></span>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- COMPLETE DATA & APPLICATION LOGIC (100% SELF-CONTAINED VANILLA JS)    -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. ALL 10 TOPICS DATA
+    // =========================================================================
+    const TOPICS = [
+      {
+        id: 0,
+        title: "Personal information",
+        prompt: "Write a short paragraph (35–45 words) introducing yourself. Include your name, age, city, job, mobile number, family, and favorite things.",
+        starters: [
+          "My name is ... and I am ... years old.",
+          "I live in ... and my job is ...",
+          "My mobile number is ... and I live with my family.",
+          "My favorite things are ... and ..."
+        ],
+        vocab: [
+          { word: "name", meaning: "What people call you", example: "My name is Sara." },
+          { word: "age", meaning: "How many years old you are", example: "I am twenty years old." },
+          { word: "city", meaning: "A large town where you live", example: "I live in a big city." },
+          { word: "job", meaning: "The work you do", example: "My job is very interesting." },
+          { word: "mobile number", meaning: "Your cell phone number", example: "My mobile number is 055-1234." },
+          { word: "family", meaning: "Parents, brothers, and sisters", example: "I love my family." },
+          { word: "father", meaning: "Your dad", example: "My father is a kind man." },
+          { word: "brothers", meaning: "Boys in your family", example: "I have two brothers." },
+          { word: "sisters", meaning: "Girls in your family", example: "I have one sister." },
+          { word: "house", meaning: "The building where you live", example: "We live in a nice house." },
+          { word: "favorite things", meaning: "Things you enjoy most", example: "Books and tea are my favorite things." }
+        ],
+        structure: {
+          topic: [
+            "Hello, my name is Ali, and I am twenty-two years old.",
+            "Let me share some personal information about myself.",
+            "My name is Nora, and I live in a big city."
+          ],
+          body: [
+            "I have a good job, and my mobile number is 050-4412.",
+            "I live in a clean house with my father, two brothers, and one sister.",
+            "My favorite things are reading books and drinking hot tea.",
+            "My family is very kind, and we help each other every day."
+          ],
+          closing: [
+            "I am very happy with my life and my family.",
+            "I love my city and my simple life very much.",
+            "These are the most important facts about me."
+          ]
+        },
+        hitWords: [
+          { label: "Topic Sentence", words: ["My", "name", "is", "Omar", "and", "I", "am", "twenty", "years", "old."] },
+          { label: "Body Sentence", words: ["I", "live", "in", "a", "house", "with", "my", "father", "and", "two", "brothers."] },
+          { label: "Closing Sentence", words: ["Reading", "books", "and", "tea", "are", "my", "favorite", "things."] }
+        ],
+        rearrange: [
+          "Hello, my name is Lina, and I am twenty-one years old.",
+          "I live in a big city with my father, two brothers, and one sister.",
+          "I have a good job in a shop near my house.",
+          "My mobile number is 054-8821.",
+          "Music and books are my favorite things in life."
+        ]
+      },
+      {
+        id: 1,
+        title: "Best friend",
+        prompt: "Write a short paragraph (35–45 words) about your best friend. Mention name, age, city, job, mobile number, tall/short, family, father, single, and car.",
+        starters: [
+          "My best friend is ... and he/she is ... years old.",
+          "He/She lives in ... and has a good job.",
+          "He/She is tall/short, single, and drives a ...",
+          "His/Her father and family are very kind."
+        ],
+        vocab: [
+          { word: "name", meaning: "What your friend is called", example: "His name is Tariq." },
+          { word: "age", meaning: "How old your friend is", example: "She is twenty-five years old." },
+          { word: "city", meaning: "The city where your friend lives", example: "He lives in Riyadh." },
+          { word: "job", meaning: "Your friend's work", example: "He has a job at a bank." },
+          { word: "mobile number", meaning: "Your friend's phone number", example: "I call his mobile number." },
+          { word: "tall/short", meaning: "High height or low height", example: "My best friend is very tall." },
+          { word: "family", meaning: "Parents and relatives", example: "His family is friendly." },
+          { word: "father", meaning: "Your friend's dad", example: "His father is a doctor." },
+          { word: "single", meaning: "Not married", example: "My friend is still single." },
+          { word: "car", meaning: "A vehicle you drive", example: "He drives a white car." }
+        ],
+        structure: {
+          topic: [
+            "My best friend is Sami, and he is twenty-four years old.",
+            "I have a great best friend, and her name is Maya.",
+            "Let me tell you about my best friend, Khaled."
+          ],
+          body: [
+            "He lives in my city and has a good job at a school.",
+            "He is tall, single, and drives a clean white car.",
+            "His father is a doctor, and his family is very kind.",
+            "I call his mobile number every weekend to chat."
+          ],
+          closing: [
+            "Sami is a wonderful friend, and I like him very much.",
+            "We always help each other and have fun together.",
+            "I am very lucky to have such a good friend."
+          ]
+        },
+        hitWords: [
+          { label: "Topic Sentence", words: ["My", "best", "friend", "is", "Sami", "and", "he", "is", "twenty-four", "years", "old."] },
+          { label: "Body Sentence", words: ["He", "is", "tall,", "single,", "and", "drives", "a", "white", "car."] },
+          { label: "Closing Sentence", words: ["His", "father", "and", "family", "are", "very", "kind."] }
+        ],
+        rearrange: [
+          "My best friend is Fahad, and he is twenty-five years old.",
+          "He lives in a big city and has a good job.",
+          "Fahad is tall, single, and drives a new blue car.",
+          "I call his mobile number every Friday.",
+          "His father and family are very kind to me."
+        ]
+      },
+      {
+        id: 2,
+        title: "Your family",
+        prompt: "Write a short paragraph (35–45 words) about your family. Use words like small/big, live in, live with, father, mother, brother, sister, school, and work as.",
+        starters: [
+          "I have a big/small family, and we live in ...",
+          "I live with my father, mother, ...",
+          "My father works as a ... and my mother works as a ...",
+          "My brother and sister go to school every day."
+        ],
+        vocab: [
+          { word: "small / big", meaning: "Few people / many people", example: "I have a big family." },
+          { word: "live in", meaning: "Have your home in a place", example: "We live in a nice house." },
+          { word: "live with", meaning: "Share a home with people", example: "I live with my parents." },
+          { word: "father", meaning: "Dad", example: "My father works hard." },
+          { word: "mother", meaning: "Mom", example: "My mother is very kind." },
+          { word: "brother", meaning: "Male sibling", example: "My brother is ten years old." },
+          { word: "sister", meaning: "Female sibling", example: "My sister helps me study." },
+          { word: "school", meaning: "Place where children learn", example: "They go to school every morning." },
+          { word: "work as", meaning: "Have a specific job", example: "My father works as an engineer." }
+        ],
+        structure: {
+          topic: [
+            "I have a big and happy family.",
+            "My family is small, and we are very close.",
+            "I love my family very much, and we live together."
+          ],
+          body: [
+            "We live in a comfortable house in a quiet city.",
+            "I live with my father, my mother, one brother, and one sister.",
+            "My father works as a doctor, and my mother works as a teacher.",
+            "My younger brother and sister go to school every day."
+          ],
+          closing: [
+            "We eat dinner together and love each other very much.",
+            "I am very proud of my wonderful family.",
+            "Home is always warm and happy with my family."
+          ]
+        },
+        hitWords: [
+          { label: "Topic Sentence", words: ["I", "have", "a", "big", "family,", "and", "we", "live", "in", "Dammam."] },
+          { label: "Body Sentence", words: ["My", "father", "works", "as", "a", "doctor,", "and", "my", "mother", "is", "a", "teacher."] },
+          { label: "Closing Sentence", words: ["My", "brother", "and", "sister", "go", "to", "school", "every", "day."] }
+        ],
+        rearrange: [
+          "I have a small and happy family.",
+          "We live in a clean house in a quiet city.",
+          "I live with my father, my mother, a brother, and a sister.",
+          "My father works as an engineer.",
+          "My brother and sister go to school every morning."
+        ]
+      },
+      {
+        id: 3,
+        title: "Your neighbor",
+        prompt: "Write a short paragraph (35–45 words) about your neighbor. Include live, big/small, neighborhood, neighbor, name, job, funny, house, children, place of work, wife, her job, like, sport, and food.",
+        starters: [
+          "I live in a nice neighborhood, and my neighbor is ...",
+          "He is very funny and lives in a big/small house with his wife and children.",
+          "His place of work is a ... and her job is ...",
+          "He likes ... sport and healthy food."
+        ],
+        vocab: [
+          { word: "live", meaning: "Have your home somewhere", example: "We live next to each other." },
+          { word: "big/small", meaning: "Large or little in size", example: "He has a big house." },
+          { word: "neighborhood", meaning: "Area around your home", example: "Our neighborhood is quiet." },
+          { word: "neighbor", meaning: "Person living next to you", example: "My neighbor is friendly." },
+          { word: "name", meaning: "Person's name", example: "His name is Mr. Hassan." },
+          { word: "job", meaning: "Work or profession", example: "He has a busy job." },
+          { word: "funny", meaning: "Makes people laugh", example: "My neighbor is very funny." },
+          { word: "house", meaning: "Home building", example: "Their house is clean." },
+          { word: "children", meaning: "Sons and daughters", example: "They have two children." },
+          { word: "place of work", meaning: "Where someone works", example: "His place of work is a bank." },
+          { word: "wife", meaning: "Married woman", example: "His wife is polite." },
+          { word: "her job", meaning: "The wife's work", example: "Her job is nursing." },
+          { word: "like", meaning: "Enjoy", example: "They like our neighborhood." },
+          { word: "sport", meaning: "Physical game like football", example: "His favorite sport is football." },
+          { word: "food", meaning: "Things we eat", example: "They love spicy food." }
+        ],
+        structure: {
+          topic: [
+            "I live in a nice neighborhood, and my neighbor is Mr. Kamal.",
+            "My next-door neighbor is a kind and funny man.",
+            "Let me tell you about my friendly neighbor, Adel."
+          ],
+          body: [
+            "He lives in a big house with his wife and two children.",
+            "His place of work is a hospital, and her job is teaching.",
+            "He is very funny and always tells good jokes.",
+            "He likes football sport and enjoys delicious food."
+          ],
+          closing: [
+            "We are lucky to have such wonderful neighbors.",
+            "Mr. Kamal is a great neighbor and a good friend.",
+            "Everyone in our neighborhood likes him very much."
+          ]
+        },
+        hitWords: [
+          { label: "Topic Sentence", words: ["I", "live", "in", "a", "nice", "neighborhood,", "and", "my", "neighbor", "is", "Adel."] },
+          { label: "Body Sentence", words: ["He", "is", "very", "funny", "and", "lives", "in", "a", "big", "house."] },
+          { label: "Closing Sentence", words: ["He", "likes", "football", "sport", "and", "good", "food."] }
+        ],
+        rearrange: [
+          "I live in a quiet neighborhood, and my neighbor is Mr. Sami.",
+          "He lives in a big house with his wife and two children.",
+          "His place of work is a bank, and her job is teaching.",
+          "Sami is a very funny man.",
+          "He likes football sport and healthy food."
+        ]
+      },
+      {
+        id: 4,
+        title: "Favorite activities / likes and dislikes",
+        prompt: "Write a short paragraph (35–45 words) about your likes and dislikes. Use words like sports, football, skiing, food, pizza, drink, cola, Italian food, Chinese tea, juice, fantastic, awful, and computer games.",
+        starters: [
+          "I have many favorite activities, foods, and drinks.",
+          "I like sports, especially football, and computer games.",
+          "I love pizza, Italian food, Chinese tea, and juice because they are fantastic.",
+          "However, I dislike skiing and cola because they are awful."
+        ],
+        vocab: [
+          { word: "like", meaning: "Enjoy something", example: "I like playing football." },
+          { word: "sports", meaning: "Physical games", example: "Sports are fun and healthy." },
+          { word: "football", meaning: "Soccer game", example: "Football is my favorite sport." },
+          { word: "dislike", meaning: "Do not enjoy", example: "I dislike cold weather." },
+          { word: "skiing", meaning: "Sliding on snow", example: "I dislike skiing on snow." },
+          { word: "food", meaning: "Things we eat", example: "Good food makes me happy." },
+          { word: "pizza", meaning: "Baked round flatbread", example: "Pizza is delicious." },
+          { word: "drink", meaning: "Liquid we drink", example: "Juice is a healthy drink." },
+          { word: "cola", meaning: "Sweet dark soda", example: "I never drink cola." },
+          { word: "Italian food", meaning: "Food from Italy like pasta", example: "Italian food is fantastic." },
+          { word: "Chinese tea", meaning: "Traditional tea from China", example: "I love hot Chinese tea." },
+          { word: "juice", meaning: "Fruit drink", example: "Orange juice is fresh." },
+          { word: "fantastic", meaning: "Really wonderful", example: "Computer games are fantastic." },
+          { word: "awful", meaning: "Very bad", example: "Sweet cola is awful." },
+          { word: "computer games", meaning: "Video games on a PC", example: "I play computer games at night." }
+        ],
+        structure: {
+          topic: [
+            "I have many favorite activities, foods, and drinks.",
+            "In my free time, I enjoy sports, games, and good food.",
+            "Everyone has different likes and dislikes in life."
+          ],
+          body: [
+            "I like sports, especially football, and I play computer games.",
+            "Pizza, Italian food, Chinese tea, and orange juice are fantastic.",
+            "However, I dislike skiing because the cold snow is awful.",
+            "I also dislike sweet cola as a drink."
+          ],
+          closing: [
+            "Doing what I like always makes me feel happy.",
+            "Good food and fun sports make my week fantastic.",
+            "These are my favorite things and my dislikes."
+          ]
+        },
+        hitWords: [
+          { label: "Topic Sentence", words: ["I", "like", "playing", "sports", "and", "eating", "good", "food."] },
+          { label: "Body Sentence", words: ["Football", "and", "computer", "games", "are", "fantastic,", "but", "skiing", "is", "awful."] },
+          { label: "Closing Sentence", words: ["I", "love", "Italian", "food,", "pizza,", "Chinese", "tea,", "and", "juice."] }
+        ],
+        rearrange: [
+          "I have many favorite activities, foods, and drinks.",
+          "I like sports, especially football, and I play computer games.",
+          "Pizza, Italian food, and Chinese tea are fantastic.",
+          "I also like fresh orange juice every morning.",
+          "However, I dislike skiing and cola because they are awful."
+        ]
+      },
+      {
+        id: 5,
+        title: "Daily routine",
+        prompt: "Write a short paragraph (35–45 words) about your daily routine. Include get up, shower, breakfast, go, work, meet, study, coffee break, class, lunch break, home, watch TV, dinner, and sleep.",
+        starters: [
+          "Every day, I follow a simple daily routine.",
+          "I get up early, take a shower, and eat breakfast.",
+          "Then I go to work/class, meet friends, and study.",
+          "After a coffee break and lunch break, I go home, watch TV, eat dinner, and sleep."
+        ],
+        vocab: [
+          { word: "get up", meaning: "Leave bed in the morning", example: "I get up at six o'clock." },
+          { word: "shower", meaning: "Wash under water", example: "I take a warm shower." },
+          { word: "breakfast", meaning: "Morning meal", example: "I eat eggs for breakfast." },
+          { word: "go", meaning: "Travel to a place", example: "I go to work by bus." },
+          { word: "work", meaning: "Your job place", example: "I start work at eight." },
+          { word: "meet", meaning: "See and talk to people", example: "I meet my friends at class." },
+          { word: "study", meaning: "Learn lessons", example: "I study English every day." },
+          { word: "coffee break", meaning: "Short rest for coffee", example: "We have a coffee break at ten." },
+          { word: "class", meaning: "School or college lesson", example: "My English class is fun." },
+          { word: "lunch break", meaning: "Midday rest to eat lunch", example: "Our lunch break is at one." },
+          { word: "home", meaning: "Your house or apartment", example: "I go home at four." },
+          { word: "watch TV", meaning: "Look at television shows", example: "I watch TV after work." },
+          { word: "dinner", meaning: "Evening meal", example: "We eat dinner at eight." },
+          { word: "sleep", meaning: "Rest at night", example: "I sleep at ten o'clock." }
+        ],
+        structure: {
+          topic: [
+            "Every weekday, I follow a simple and healthy daily routine.",
+            "My daily routine starts early in the morning.",
+            "I have a busy schedule from morning to night."
+          ],
+          body: [
+            "I get up at six, take a shower, and eat breakfast.",
+            "Then I go to work and class, meet friends, and study.",
+            "We enjoy a short coffee break and a nice lunch break.",
+            "In the afternoon, I go home, watch TV, and eat dinner."
+          ],
+          closing: [
+            "Finally, I go to sleep at ten o'clock.",
+            "I like my routine because it keeps me organized.",
+            "After a busy day, I sleep well at night."
+          ]
+        },
+        hitWords: [
+          { label: "Topic Sentence", words: ["Every", "day,", "I", "follow", "a", "simple", "daily", "routine."] },
+          { label: "Body Sentence", words: ["I", "get", "up,", "take", "a", "shower,", "and", "eat", "breakfast."] },
+          { label: "Closing Sentence", words: ["At", "home,", "I", "watch", "TV,", "eat", "dinner,", "and", "sleep."] }
+        ],
+        rearrange: [
+          "Every morning, I get up at six and take a shower.",
+          "After breakfast, I go to work and attend my class.",
+          "I meet my friends, study hard, and take a coffee break.",
+          "We eat together during our lunch break.",
+          "In the evening, I go home, watch TV, eat dinner, and sleep."
+        ]
+      },
+      {
+        id: 6,
+        title: "My hometown",
+        prompt: "Write a short paragraph (35–45 words) about your hometown. Include hometown, clean, quiet, parks, markets, weather, friendly people, mosque, beach, and visit.",
+        starters: [
+          "My hometown is a clean and quiet city.",
+          "It has green parks, busy markets, and a big mosque.",
+          "There is also a beautiful beach, and the weather is nice.",
+          "Friendly people live here, and many tourists visit my hometown."
+        ],
+        vocab: [
+          { word: "hometown", meaning: "The city where you grew up", example: "My hometown is very peaceful." },
+          { word: "clean", meaning: "Not dirty", example: "The streets are very clean." },
+          { word: "quiet", meaning: "Calm and peaceful", example: "Our parks are quiet." },
+          { word: "parks", meaning: "Green spaces with trees", example: "Families walk in the parks." },
+          { word: "markets", meaning: "Places to buy food and goods", example: "The local markets are busy." },
+          { word: "weather", meaning: "Sun, rain, or temperature outside", example: "The winter weather is cool." },
+          { word: "friendly people", meaning: "Kind and welcoming residents", example: "Friendly people live in my city." },
+          { word: "mosque", meaning: "Place of worship for Muslims", example: "There is a grand mosque." },
+          { word: "beach", meaning: "Sand beside the sea", example: "We walk on the beach." },
+          { word: "visit", meaning: "Go to see a place", example: "Tourists visit every year." }
+        ],
+        structure: {
+          topic: [
+            "My hometown is a clean and beautiful city by the sea.",
+            "Let me tell you about my wonderful hometown.",
+            "I live in a peaceful hometown that I love very much."
+          ],
+          body: [
+            "It has green parks, busy markets, and a large mosque.",
+            "There is also a long sandy beach, and the weather is nice.",
+            "The streets are clean and quiet in the morning.",
+            "Friendly people live here and always welcome guests."
+          ],
+          closing: [
+            "Many tourists visit my hometown every year.",
+            "I love my hometown because it is safe and peaceful.",
+            "You should visit my hometown one day!"
+          ]
+        },
+        hitWords: [
+          { label: "Topic Sentence", words: ["My", "hometown", "is", "a", "clean", "and", "quiet", "city."] },
+          { label: "Body Sentence", words: ["It", "has", "green", "parks,", "markets,", "a", "mosque,", "and", "a", "beach."] },
+          { label: "Closing Sentence", words: ["Friendly", "people", "live", "here,", "and", "many", "tourists", "visit."] }
+        ],
+        rearrange: [
+          "My hometown is a clean and quiet city.",
+          "It has green parks, busy markets, and a beautiful mosque.",
+          "There is also a nice beach near the sea.",
+          "The weather is warm, and friendly people live here.",
+          "Many happy tourists visit my hometown every year."
+        ]
+      },
+      {
+        id: 7,
+        title: "My house and room",
+        prompt: "Write a short paragraph (35–45 words) about your house and room. Use house, apartment, bedroom, living room, kitchen, bed, desk, window, comfortable, and clean.",
+        starters: [
+          "I live in a clean house / apartment with my family.",
+          "It has a big living room, a modern kitchen, and three bedrooms.",
+          "In my bedroom, there is a bed, a desk, and a window.",
+          "My room is very comfortable, and I love it."
+        ],
+        vocab: [
+          { word: "house", meaning: "A building where a family lives", example: "We live in a nice house." },
+          { word: "apartment", meaning: "A home inside a larger building", example: "Our apartment is on the second floor." },
+          { word: "bedroom", meaning: "Room where you sleep", example: "My bedroom is quiet." },
+          { word: "living room", meaning: "Room where family sits together", example: "We relax in the living room." },
+          { word: "kitchen", meaning: "Room where you cook food", example: "The kitchen is very clean." },
+          { word: "bed", meaning: "Furniture for sleeping", example: "My bed is soft and warm." },
+          { word: "desk", meaning: "Table for studying or working", example: "I study at my desk." },
+          { word: "window", meaning: "Glass opening in a wall", example: "Fresh air comes through the window." },
+          { word: "comfortable", meaning: "Cozy and relaxing", example: "Our sofa is very comfortable." },
+          { word: "clean", meaning: "Tidy and neat", example: "I keep my room clean." }
+        ],
+        structure: {
+          topic: [
+            "I live in a clean and comfortable house with my family.",
+            "My home is a nice apartment in a quiet street.",
+            "I really love my house and my cozy bedroom."
+          ],
+          body: [
+            "Our house has a big living room, a clean kitchen, and three bedrooms.",
+            "In my bedroom, there is a soft bed, a study desk, and a window.",
+            "Sunlight comes through the window every morning.",
+            "I sit at my desk to read and do homework."
+          ],
+          closing: [
+            "My room is very comfortable, and I love relaxing there.",
+            "I feel very happy and peaceful inside my home.",
+            "Our apartment is simple, clean, and perfect for us."
+          ]
+        },
+        hitWords: [
+          { label: "Topic Sentence", words: ["I", "live", "in", "a", "clean", "and", "comfortable", "house."] },
+          { label: "Body Sentence", words: ["It", "has", "a", "living", "room,", "a", "kitchen,", "and", "three", "bedrooms."] },
+          { label: "Closing Sentence", words: ["My", "bedroom", "has", "a", "bed,", "a", "desk,", "and", "a", "window."] }
+        ],
+        rearrange: [
+          "I live in a clean apartment with my family.",
+          "It has a big living room, a kitchen, and two bedrooms.",
+          "My bedroom is small, quiet, and very comfortable.",
+          "There is a soft bed, a wooden desk, and a bright window.",
+          "I love studying and relaxing inside my room."
+        ]
+      },
+      {
+        id: 8,
+        title: "Weekend free time",
+        prompt: "Write a short paragraph (35–45 words) about your weekend free time. Include weekend, relax, visit, relatives, shopping, mall, walk, park, read, and happy.",
+        starters: [
+          "I always enjoy my weekend free time.",
+          "On Friday, I relax at home and visit my relatives.",
+          "On Saturday, I go shopping at the mall and walk in the park.",
+          "I also read a good book and feel very happy."
+        ],
+        vocab: [
+          { word: "weekend", meaning: "Days off from work or school", example: "I love the weekend." },
+          { word: "relax", meaning: "Rest and feel calm", example: "I relax on Friday morning." },
+          { word: "visit", meaning: "Go to see people", example: "We visit our grandparents." },
+          { word: "relatives", meaning: "Family members like aunts and uncles", example: "My relatives are very kind." },
+          { word: "shopping", meaning: "Buying clothes or food", example: "I enjoy shopping with friends." },
+          { word: "mall", meaning: "Large indoor shopping center", example: "The mall is busy on Saturday." },
+          { word: "walk", meaning: "Move on foot for exercise", example: "I walk every evening." },
+          { word: "park", meaning: "Green outdoor area", example: "The park is peaceful." },
+          { word: "read", meaning: "Look at words in a book", example: "I read stories before sleep." },
+          { word: "happy", meaning: "Feeling joy", example: "Free time makes me happy." }
+        ],
+        structure: {
+          topic: [
+            "The weekend is my favorite time of the week.",
+            "I always enjoy my weekend free time very much.",
+            "On the weekend, I do many fun and relaxing things."
+          ],
+          body: [
+            "On Friday, I relax at home and visit my relatives.",
+            "On Saturday, I go shopping at the mall with my family.",
+            "In the evening, I walk in the park and enjoy fresh air.",
+            "Before bed, I like to read a good book."
+          ],
+          closing: [
+            "My weekend free time always makes me feel happy.",
+            "Rest and family time make every weekend wonderful.",
+            "I feel ready for work after a happy weekend."
+          ]
+        },
+        hitWords: [
+          { label: "Topic Sentence", words: ["I", "always", "enjoy", "my", "weekend", "free", "time."] },
+          { label: "Body Sentence", words: ["I", "relax,", "visit", "my", "relatives,", "and", "go", "shopping", "at", "the", "mall."] },
+          { label: "Closing Sentence", words: ["I", "walk", "in", "the", "park,", "read,", "and", "feel", "happy."] }
+        ],
+        rearrange: [
+          "The weekend is my favorite time of the week.",
+          "On Friday, I relax at home and visit my relatives.",
+          "On Saturday, I go shopping at the big mall.",
+          "Later, I walk in the green park and read a book.",
+          "This free time always makes me feel very happy."
+        ]
+      },
+      {
+        id: 9,
+        title: "My favorite meal",
+        prompt: "Write a short paragraph (35–45 words) about your favorite meal. Use meal, breakfast, lunch, dinner, rice, chicken, salad, fresh, delicious, and healthy.",
+        starters: [
+          "My favorite meal of the day is lunch / dinner.",
+          "I do not eat a big breakfast, so I love a warm lunch.",
+          "I eat rice, grilled chicken, and fresh green salad.",
+          "This meal is very delicious and healthy for me."
+        ],
+        vocab: [
+          { word: "meal", meaning: "Food eaten at one time", example: "Lunch is my favorite meal." },
+          { word: "breakfast", meaning: "Morning meal", example: "I eat a light breakfast." },
+          { word: "lunch", meaning: "Midday meal", example: "We eat lunch at two o'clock." },
+          { word: "dinner", meaning: "Evening meal", example: "Dinner with family is nice." },
+          { word: "rice", meaning: "White or brown food grains", example: "Warm rice tastes great." },
+          { word: "chicken", meaning: "Popular poultry meat", example: "Roasted chicken is my favorite." },
+          { word: "salad", meaning: "Mix of fresh vegetables", example: "I eat green salad every day." },
+          { word: "fresh", meaning: "Newly made or picked", example: "The vegetables are very fresh." },
+          { word: "delicious", meaning: "Tastes really good", example: "My mother's food is delicious." },
+          { word: "healthy", meaning: "Good for your body", example: "Salad and chicken are healthy." }
+        ],
+        structure: {
+          topic: [
+            "My favorite meal of the day is a big family lunch.",
+            "Dinner at home is my favorite meal.",
+            "I really love eating a warm and healthy lunch."
+          ],
+          body: [
+            "I eat a small breakfast, so I enjoy lunch and dinner very much.",
+            "My favorite meal has warm rice, grilled chicken, and fresh salad.",
+            "The vegetables in the salad are always crisp and fresh.",
+            "My mother cooks the chicken until it is soft and tasty."
+          ],
+          closing: [
+            "This meal is very delicious and healthy for my body.",
+            "Good food with my family always makes me happy.",
+            "I enjoy this wonderful meal every single day."
+          ]
+        },
+        hitWords: [
+          { label: "Topic Sentence", words: ["My", "favorite", "meal", "of", "the", "day", "is", "lunch."] },
+          { label: "Body Sentence", words: ["I", "eat", "warm", "rice,", "chicken,", "and", "fresh", "salad."] },
+          { label: "Closing Sentence", words: ["This", "meal", "is", "very", "delicious", "and", "healthy."] }
+        ],
+        rearrange: [
+          "My favorite meal of the day is a warm lunch.",
+          "I eat a light breakfast, so I look forward to lunch and dinner.",
+          "I love eating white rice, grilled chicken, and fresh salad.",
+          "The vegetables are crisp and the chicken is tender.",
+          "This meal is always very delicious and healthy."
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. SKILL BOOSTERS DATA
+    // =========================================================================
+    const PUNCTUATION_ITEMS = [
+      { id: 1, broken: "my name is sara", fixed: "My name is Sara.", hint: "Start with capital 'M', capitalize 'Sara', and end with a full stop (.)." },
+      { id: 2, broken: "i live in a big city", fixed: "I live in a big city.", hint: "Always capitalize 'I' and add a full stop at the end." },
+      { id: 3, broken: "he is tall and funny.", fixed: "He is tall and funny.", hint: "Start the sentence with a capital 'H'." },
+      { id: 4, broken: "My father is a doctor", fixed: "My father is a doctor.", hint: "Put a full stop (.) at the end of the sentence." },
+      { id: 5, broken: "i like pizza and i love tea", fixed: "I like pizza and I love tea.", hint: "Both 'i' words must be capital 'I', plus a full stop at the end." },
+      { id: 6, broken: "we live in riyadh.", fixed: "We live in Riyadh.", hint: "Start with capital 'W' and capitalize the city name 'Riyadh'." },
+      { id: 7, broken: "my best friend is ali", fixed: "My best friend is Ali.", hint: "Capitalize 'My', capitalize 'Ali', and add a full stop." },
+      { id: 8, broken: "she goes to school every day", fixed: "She goes to school every day.", hint: "Capitalize 'She' and end with a full stop." },
+      { id: 9, broken: "on friday i visit my relatives.", fixed: "On Friday I visit my relatives.", hint: "Capitalize 'On', 'Friday', and 'I'." },
+      { id: 10, broken: "italian food is fantastic", fixed: "Italian food is fantastic.", hint: "Start with capital 'Italian' and end with a full stop." }
+    ];
+
+    const LINKING_ITEMS = [
+      { id: 1, before: "I like football", after: "I like computer games.", answer: "and", options: ["and", "but", "because"], explanation: "Use 'and' to add two things you both like." },
+      { id: 2, before: "I love Italian food,", after: "I dislike skiing.", answer: "but", options: ["and", "but", "because"], explanation: "Use 'but' to show a contrast (one like, one dislike)." },
+      { id: 3, before: "I am happy on Friday", after: "I visit my relatives.", answer: "because", options: ["but", "because", "also"], explanation: "Use 'because' to give the reason why you are happy." },
+      { id: 4, before: "My neighbor is kind. He is", after: "very funny.", answer: "also", options: ["but", "because", "also"], explanation: "Use 'also' inside a second sentence to add another nice fact." },
+      { id: 5, before: "I get up early", after: "take a warm shower.", answer: "and", options: ["and", "but", "because"], explanation: "Use 'and' to connect two morning actions in order." },
+      { id: 6, before: "My bedroom is small,", after: "it is very comfortable.", answer: "but", options: ["and", "but", "because"], explanation: "Use 'but' to connect a small negative with a positive." },
+      { id: 7, before: "I eat fresh salad", after: "it is healthy and delicious.", answer: "because", options: ["and", "but", "because"], explanation: "Use 'because' to explain why you eat salad." },
+      { id: 8, before: "I drink water with lunch. I", after: "drink hot tea.", answer: "also", options: ["but", "because", "also"], explanation: "Use 'also' to add a second drink." }
+    ];
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT
+    // =========================================================================
+    const STORAGE_KEY = "writinglab_v2_state";
+
+    let state = {
+      mode: "workshop",
+      boosterTab: "punctuation",
+      topicIndex: 0,
+      stageIndex: 0,
+      guideQuiz: {},
+      structPick: {},
+      hitExIdx: {},
+      hitBuilt: {},
+      hitPool: {},
+      rearrangeOrder: {},
+      rearrangeChecked: {},
+      drafts: {},
+      showStarters: {},
+      showSampleAnswer: {},
+      portfolio: {},
+      completedStages: {},
+      boosterPunc: {},
+      boosterLink: {},
+      techSentences: {},
+      techChecked: {},
+      techShowExample: {}
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) state = { ...state, ...JSON.parse(saved) };
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 4. HELPERS
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function countWords(text) {
+      if (!text || !text.trim()) return 0;
+      return text.trim().replace(/\s+/g, " ").split(" ").filter(w => /[a-zA-Z0-9]/.test(w)).length;
+    }
+
+    function showToast(msg, type = "info") {
+      const box = document.getElementById("toastContainer");
+      const el = document.createElement("div");
+      el.className = `toast-msg ${type}`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transition = "opacity 0.25s";
+        setTimeout(() => el.remove(), 260);
+      }, 2500);
+    }
+
+    function speakText(text) {
+      try {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = "en-US";
+          u.rate = 0.9;
+          window.speechSynthesis.speak(u);
+        } else {
+          showToast("Audio speech is not available in this browser.", "info");
+        }
+      } catch (e) {
+        showToast("Unable to play audio on this device.", "info");
+      }
+    }
+
+    function copyText(text) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast("Copied to clipboard!", "success");
+      } catch (e) {
+        showToast("Could not copy text.", "warning");
+      }
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION & TOPIC LISTS (ALL 10 TOPICS ALWAYS VISIBLE)
+    // =========================================================================
+    const STAGES = [
+      { idx: 0, title: "Learning Guide" },
+      { idx: 1, title: "Word Bank" },
+      { idx: 2, title: "Paragraph Structure" },
+      { idx: 3, title: "Hit the Words" },
+      { idx: 4, title: "Rearrange Paragraph" },
+      { idx: 5, title: "Writing Area" }
+    ];
+
+    function updateBadges() {
+      const count = Object.keys(state.portfolio || {}).length;
+      document.getElementById("portfolioCountBadge").textContent = count;
+      const sideSummary = document.getElementById("sidebarSavedSummary");
+      if (sideSummary) sideSummary.textContent = `${count}/10 Saved`;
+      const techBadge = document.getElementById("techCountBadge");
+      if (techBadge) {
+        const techDone = getTechCompletedCount();
+        techBadge.textContent = `${techDone}/${TECH_VOCAB.length}`;
+      }
+    }
+
+    function renderTopicLists() {
+      const desktopList = document.getElementById("desktopTopicList");
+      const mobileWrap = document.getElementById("mobileTopicWrap");
+      const mobileSelect = document.getElementById("mobileTopicSelect");
+
+      // Desktop Sticky Sidebar (all 10 topics compact & clearly numbered)
+      desktopList.innerHTML = TOPICS.map((t, i) => {
+        const active = i === state.topicIndex;
+        const saved = Boolean(state.portfolio[t.id]);
+        return `
+          <button type="button" class="sidebar-topic-btn ${active ? "active" : ""}" onclick="selectTopic(${i})">
+            <span class="sidebar-topic-left">
+              <span class="topic-num-pill">${i + 1}</span>
+              <span class="sidebar-topic-name">${escapeHtml(t.title)}</span>
+            </span>
+            ${saved ? `<span class="saved-dot" title="Saved in Portfolio"></span>` : ""}
+          </button>
+        `;
+      }).join("");
+
+      // Mobile & Tablet Wrapping Grid (all 10 topics visible & tappable without horizontal clipping)
+      mobileWrap.innerHTML = TOPICS.map((t, i) => {
+        const active = i === state.topicIndex;
+        const saved = Boolean(state.portfolio[t.id]);
+        return `
+          <button type="button" class="mobile-topic-chip ${active ? "active" : ""}" onclick="selectTopic(${i})">
+            <span class="topic-num-pill">${i + 1}</span>
+            <span>${escapeHtml(t.title)}</span>
+            ${saved ? `<span>✓</span>` : ""}
+          </button>
+        `;
+      }).join("");
+
+      // Quick-jump dropdown showing "Topic X of 10"
+      mobileSelect.innerHTML = TOPICS.map((t, i) => `
+        <option value="${i}" ${i === state.topicIndex ? "selected" : ""}>
+          Topic ${i + 1} of 10: ${escapeHtml(t.title)}
+        </option>
+      `).join("");
+    }
+
+    function switchMode(mode) {
+      state.mode = mode;
+      saveState();
+
+      ["workshop", "boosters", "tech", "portfolio"].forEach(m => {
+        const btn = document.getElementById(`nav-${m}`);
+        const view = document.getElementById(`view-${m}`);
+        if (m === mode) {
+          btn.classList.add("active");
+          view.classList.remove("hidden");
+        } else {
+          btn.classList.remove("active");
+          view.classList.add("hidden");
+        }
+      });
+
+      if (mode === "workshop") renderWorkshop();
+      if (mode === "boosters") renderBoosters();
+      if (mode === "tech") renderTechSentences();
+      if (mode === "portfolio") renderPortfolio();
+    }
+
+    function selectTopic(idx) {
+      state.topicIndex = Math.max(0, Math.min(TOPICS.length - 1, idx));
+      state.stageIndex = 0;
+      saveState();
+      renderTopicLists();
+      renderWorkshop();
+    }
+
+    function prevTopic() {
+      selectTopic((state.topicIndex - 1 + TOPICS.length) % TOPICS.length);
+    }
+
+    function nextTopic() {
+      selectTopic((state.topicIndex + 1) % TOPICS.length);
+    }
+
+    function goToStage(idx) {
+      const tId = TOPICS[state.topicIndex].id;
+      state.completedStages[`${tId}_${state.stageIndex}`] = true;
+      state.stageIndex = Math.max(0, Math.min(5, idx));
+      saveState();
+      renderWorkshop();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // 6. WORKSHOP RENDERER (6 STAGES)
+    // =========================================================================
+    function renderWorkshop() {
+      const topic = TOPICS[state.topicIndex];
+      const sIdx = state.stageIndex;
+
+      document.getElementById("activeTopicBadge").textContent = `Topic ${state.topicIndex + 1} of ${TOPICS.length}`;
+      document.getElementById("activeTopicTitle").textContent = topic.title;
+
+      const savedEntry = state.portfolio[topic.id];
+      document.getElementById("activeTopicSavedTag").innerHTML = savedEntry
+        ? `<span class="badge-saved">✓ Saved (${savedEntry.wordCount} words)</span>`
+        : "";
+
+      // Render 6 Stage Stepper Buttons
+      const stepper = document.getElementById("stageStepper");
+      stepper.innerHTML = STAGES.map(st => {
+        const isCurrent = st.idx === sIdx;
+        const isDone = Boolean(state.completedStages[`${topic.id}_${st.idx}`]);
+        return `
+          <button type="button"
+            class="stage-tab-btn ${isCurrent ? "active" : ""} ${isDone ? "completed" : ""}"
+            onclick="goToStage(${st.idx})">
+            <div>
+              <div class="stage-step-num">Stage ${st.idx + 1}</div>
+              <div class="stage-step-name">${escapeHtml(st.title)}</div>
+            </div>
+            <span style="font-weight: 800; font-size: 13px;">${isCurrent ? "●" : isDone ? "✓" : ""}</span>
+          </button>
+        `;
+      }).join("");
+
+      const container = document.getElementById("stageContent");
+      if (sIdx === 0) renderStage1Guide(topic, container);
+      else if (sIdx === 1) renderStage2WordBank(topic, container);
+      else if (sIdx === 2) renderStage3Structure(topic, container);
+      else if (sIdx === 3) renderStage4HitWords(topic, container);
+      else if (sIdx === 4) renderStage5Rearrange(topic, container);
+      else if (sIdx === 5) renderStage6Writing(topic, container);
+    }
+
+    // -------------------------------------------------------------------------
+    // STAGE 1: LEARNING GUIDE
+    // -------------------------------------------------------------------------
+    function renderStage1Guide(topic, container) {
+      const rules = [
+        {
+          tag: "Rule 1",
+          title: "Start every sentence with a CAPITAL letter (A–Z)",
+          desc: "Use a big letter at the start of every sentence, and for names of people, cities, and days.",
+          wrong: "my name is sara. i live in riyadh.",
+          right: "My name is Sara. I live in Riyadh."
+        },
+        {
+          tag: "Rule 2",
+          title: "End every sentence with a full stop ( . )",
+          desc: "Put a full stop at the end of every complete idea.",
+          wrong: "I am twenty years old I have two brothers",
+          right: "I am twenty years old. I have two brothers."
+        },
+        {
+          tag: "Rule 3",
+          title: "Always write the word 'I' as a CAPITAL letter",
+          desc: "When writing about yourself, always use capital 'I', never small 'i'.",
+          wrong: "Every morning, i get up and i eat breakfast.",
+          right: "Every morning, I get up and I eat breakfast."
+        },
+        {
+          tag: "Rule 4",
+          title: "Write sentences together in ONE paragraph block",
+          desc: "Do not put each sentence on a separate line. Connect them together in one block: Topic + Body + Closing.",
+          wrong: "Listing sentences one by one like a shopping list.",
+          right: "Topic Sentence + 2–3 Body Sentences + 1 Closing Sentence in one block."
+        },
+        {
+          tag: "Rule 5",
+          title: "Hit the 35 to 45 word target",
+          desc: "Write 4 or 5 short, clear sentences to reach 35–45 words.",
+          wrong: "14 words (too short) or 85 words (too long).",
+          right: "35 to 45 words — clear, complete, and easy to read."
+        }
+      ];
+
+      const questions = [
+        {
+          q: "1. Which sentence uses capital letters and a full stop correctly?",
+          options: ["my best friend is ali", "My best friend is Ali.", "My best friend is ali"],
+          correct: 1
+        },
+        {
+          q: "2. Which sentence writes 'I' correctly?",
+          options: ["In the evening, i watch TV and i sleep.", "In the evening, I watch TV and i sleep.", "In the evening, I watch TV and I sleep."],
+          correct: 2
+        },
+        {
+          q: "3. What is the ideal length for your short paragraph?",
+          options: ["10 to 15 words", "35 to 45 words", "90 to 100 words"],
+          correct: 1
+        }
+      ];
+
+      const ans = state.guideQuiz[topic.id] || {};
+
+      container.innerHTML = `
+        <div class="card">
+          <span class="badge-indigo">Stage 1 of 6</span>
+          <h3 style="font-size: 20px; font-weight: 800; margin-top: 6px;">Learning Guide: Punctuation &amp; Paragraph Basics</h3>
+          <p style="font-size: 14px; color: var(--text-muted); margin: 4px 0 16px;">
+            Review these 5 golden rules before writing about <strong>${escapeHtml(topic.title)}</strong>.
+          </p>
+
+          <div class="grid-2">
+            ${rules.map(r => `
+              <div class="rule-box">
+                <div>
+                  <span class="badge-indigo">${r.tag}</span>
+                  <h4 style="font-size: 15px; font-weight: 800; margin-top: 6px;">${escapeHtml(r.title)}</h4>
+                  <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">${escapeHtml(r.desc)}</p>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 6px;">
+                  <div class="example-wrong"><strong>✗ Wrong:</strong> ${escapeHtml(r.wrong)}</div>
+                  <div class="example-right"><strong>✓ Right:</strong> ${escapeHtml(r.right)}</div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="card">
+          <h4 style="font-size: 17px; font-weight: 800;">Punctuation &amp; Structure Mini-Check</h4>
+          <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">Tap the correct option for each question:</p>
+
+          ${questions.map((item, qIdx) => {
+            const picked = ans[qIdx];
+            return `
+              <div class="quiz-card">
+                <p style="font-size: 14px; font-weight: 700;">${escapeHtml(item.q)}</p>
+                <div class="quiz-options">
+                  ${item.options.map((opt, oIdx) => {
+                    let cls = "quiz-opt-btn";
+                    if (picked !== undefined) {
+                      if (oIdx === item.correct) cls += " correct";
+                      else if (oIdx === picked) cls += " wrong";
+                    }
+                    return `<button type="button" class="${cls}" onclick="answerGuideQuiz(${topic.id}, ${qIdx}, ${oIdx})">${escapeHtml(opt)}</button>`;
+                  }).join("")}
+                </div>
+                ${picked !== undefined ? `
+                  <p style="font-size: 12px; font-weight: 700; margin-top: 8px; color: ${picked === item.correct ? "var(--emerald)" : "var(--rose)"};">
+                    ${picked === item.correct ? "✓ Correct! Well done." : "✗ Check the capital letters and full stop (.) and try again."}
+                  </p>
+                ` : ""}
+              </div>
+            `;
+          }).join("")}
+
+          <div class="stage-footer-nav">
+            <span></span>
+            <button type="button" class="btn btn-primary" onclick="goToStage(1)">
+              Continue to Next Stage &rarr;
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function answerGuideQuiz(topicId, qIdx, oIdx) {
+      if (!state.guideQuiz[topicId]) state.guideQuiz[topicId] = {};
+      state.guideQuiz[topicId][qIdx] = oIdx;
+      saveState();
+      renderStage1Guide(TOPICS[state.topicIndex], document.getElementById("stageContent"));
+    }
+
+    // -------------------------------------------------------------------------
+    // STAGE 2: WORD BANK
+    // -------------------------------------------------------------------------
+    function renderStage2WordBank(topic, container) {
+      container.innerHTML = `
+        <div class="card">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px;">
+            <div>
+              <span class="badge-indigo">Stage 2 of 6</span>
+              <h3 style="font-size: 20px; font-weight: 800; margin-top: 6px;">Word Bank: ${escapeHtml(topic.title)}</h3>
+              <p style="font-size: 14px; color: var(--text-muted); margin-top: 2px;">
+                Study these key words and tap <strong>Listen</strong> to hear how each word sounds.
+              </p>
+            </div>
+            <span class="goal-pill">${topic.vocab.length} Suggested Words</span>
+          </div>
+
+          <div class="grid-3">
+            ${topic.vocab.map(v => `
+              <div class="vocab-card">
+                <div>
+                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                    <span class="vocab-word">${escapeHtml(v.word)}</span>
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="speakText('${escapeHtml(v.word)}')">
+                      🔊 Listen
+                    </button>
+                  </div>
+                  <p class="vocab-meaning">${escapeHtml(v.meaning)}</p>
+                </div>
+                <div class="vocab-example-box">
+                  <span>"${escapeHtml(v.example)}"</span>
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="speakText('${escapeHtml(v.example)}')" title="Listen to sentence">
+                    ▶
+                  </button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="stage-footer-nav">
+            <button type="button" class="btn btn-secondary" onclick="goToStage(0)">&larr; Previous Stage</button>
+            <button type="button" class="btn btn-primary" onclick="goToStage(2)">Continue to Next Stage &rarr;</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // STAGE 3: PARAGRAPH STRUCTURE
+    // -------------------------------------------------------------------------
+    function renderStage3Structure(topic, container) {
+      if (!state.structPick[topic.id]) {
+        state.structPick[topic.id] = { topic: 0, body: [0, 1], closing: 0 };
+      }
+      const pick = state.structPick[topic.id];
+      const s = topic.structure;
+
+      const builtText = [
+        s.topic[pick.topic],
+        ...pick.body.map(bIdx => s.body[bIdx]),
+        s.closing[pick.closing]
+      ].filter(Boolean).join(" ");
+
+      const wc = countWords(builtText);
+      const inGoal = wc >= 35 && wc <= 45;
+
+      container.innerHTML = `
+        <div class="card">
+          <span class="badge-indigo">Stage 3 of 6</span>
+          <h3 style="font-size: 20px; font-weight: 800; margin-top: 6px;">Paragraph Structure: ${escapeHtml(topic.title)}</h3>
+          <p style="font-size: 14px; color: var(--text-muted); margin: 4px 0 16px;">
+            Tap sentences in each column below to build a <strong>Live Paragraph Preview</strong> (aim for 35–45 words).
+          </p>
+
+          <div class="grid-3">
+            <!-- Topic Sentences (2-3 examples) -->
+            <div class="struct-col topic-col">
+              <h4 style="font-size: 14px; font-weight: 800; color: var(--primary);">1. Topic Sentences (Start)</h4>
+              <p style="font-size: 12px; color: var(--text-muted);">Choose 1 opening sentence:</p>
+              ${s.topic.map((sent, i) => `
+                <button type="button"
+                  class="struct-sent-btn ${pick.topic === i ? "selected-topic" : ""}"
+                  onclick="setStructTopic(${topic.id}, ${i})">
+                  ${escapeHtml(sent)}
+                </button>
+              `).join("")}
+            </div>
+
+            <!-- Body Sentences (3-4 examples) -->
+            <div class="struct-col body-col">
+              <h4 style="font-size: 14px; font-weight: 800; color: var(--teal);">2. Body Sentences (Details)</h4>
+              <p style="font-size: 12px; color: var(--text-muted);">Toggle 2–3 detail sentences:</p>
+              ${s.body.map((sent, i) => `
+                <button type="button"
+                  class="struct-sent-btn ${pick.body.includes(i) ? "selected-body" : ""}"
+                  onclick="toggleStructBody(${topic.id}, ${i})">
+                  ${escapeHtml(sent)}
+                </button>
+              `).join("")}
+            </div>
+
+            <!-- Closing Sentences (2-3 examples) -->
+            <div class="struct-col closing-col">
+              <h4 style="font-size: 14px; font-weight: 800; color: #b45309;">3. Closing Sentences (End)</h4>
+              <p style="font-size: 12px; color: var(--text-muted);">Choose 1 closing sentence:</p>
+              ${s.closing.map((sent, i) => `
+                <button type="button"
+                  class="struct-sent-btn ${pick.closing === i ? "selected-closing" : ""}"
+                  onclick="setStructClosing(${topic.id}, ${i})">
+                  ${escapeHtml(sent)}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+
+          <!-- Live Paragraph Preview -->
+          <div class="live-preview-dark">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px;">
+              <span style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #5eead4;">
+                Live Paragraph Preview
+              </span>
+              <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                <span style="padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; background: ${inGoal ? "#10b981" : "#f59e0b"}; color: ${inGoal ? "#ffffff" : "#0f172a"};">
+                  ${wc} words ${inGoal ? "(35–45 Goal ✓)" : "(Target: 35–45 words)"}
+                </span>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="speakText('${escapeHtml(builtText)}')">
+                  🔊 Listen
+                </button>
+              </div>
+            </div>
+            <p style="font-size: 15px; line-height: 1.65;">${escapeHtml(builtText)}</p>
+          </div>
+
+          <div class="stage-footer-nav">
+            <button type="button" class="btn btn-secondary" onclick="goToStage(1)">&larr; Previous Stage</button>
+            <button type="button" class="btn btn-primary" onclick="goToStage(3)">Continue to Next Stage &rarr;</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function setStructTopic(tId, idx) {
+      state.structPick[tId].topic = idx;
+      saveState();
+      renderStage3Structure(TOPICS[state.topicIndex], document.getElementById("stageContent"));
+    }
+
+    function toggleStructBody(tId, idx) {
+      const arr = state.structPick[tId].body;
+      const pos = arr.indexOf(idx);
+      if (pos !== -1) {
+        if (arr.length > 1) arr.splice(pos, 1);
+      } else {
+        arr.push(idx);
+        arr.sort((a, b) => a - b);
+      }
+      saveState();
+      renderStage3Structure(TOPICS[state.topicIndex], document.getElementById("stageContent"));
+    }
+
+    function setStructClosing(tId, idx) {
+      state.structPick[tId].closing = idx;
+      saveState();
+      renderStage3Structure(TOPICS[state.topicIndex], document.getElementById("stageContent"));
+    }
+
+    // -------------------------------------------------------------------------
+    // STAGE 4: HIT THE WORDS (3 Sentence Construction Tasks)
+    // -------------------------------------------------------------------------
+    function initHitTask(topicId, exIdx) {
+      const key = `${topicId}_${exIdx}`;
+      if (!state.hitPool[key] && !state.hitBuilt[key]) {
+        const words = TOPICS[topicId].hitWords[exIdx].words;
+        const tokens = words.map((w, i) => ({ id: i, text: w }));
+        const shuffled = [...tokens];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        if (shuffled.map(x => x.text).join(" ") === words.join(" ") && shuffled.length > 1) {
+          [shuffled[0], shuffled[1]] = [shuffled[1], shuffled[0]];
+        }
+        state.hitPool[key] = shuffled;
+        state.hitBuilt[key] = [];
+      }
+    }
+
+    function renderStage4HitWords(topic, container) {
+      const exIdx = state.hitExIdx[topic.id] || 0;
+      initHitTask(topic.id, exIdx);
+      const key = `${topic.id}_${exIdx}`;
+      const task = topic.hitWords[exIdx];
+      const built = state.hitBuilt[key] || [];
+      const pool = state.hitPool[key] || [];
+
+      const userStr = built.map(t => t.text).join(" ");
+      const targetStr = task.words.join(" ");
+      const isDone = pool.length === 0;
+      const isRight = isDone && userStr === targetStr;
+
+      container.innerHTML = `
+        <div class="card">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px;">
+            <div>
+              <span class="badge-indigo">Stage 4 of 6</span>
+              <h3 style="font-size: 20px; font-weight: 800; margin-top: 6px;">Hit the Words: Build Sentences</h3>
+              <p style="font-size: 14px; color: var(--text-muted); margin-top: 2px;">
+                Tap the shuffled word chips in order to form a Topic, Body, and Closing sentence.
+              </p>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+              ${topic.hitWords.map((item, i) => `
+                <button type="button" class="btn btn-sm ${i === exIdx ? "btn-primary" : "btn-secondary"}"
+                  onclick="selectHitTask(${topic.id}, ${i})">
+                  ${i + 1}. ${escapeHtml(item.label)}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+
+          <div style="background: var(--bg-subtle); border: 1px solid var(--border-light); border-radius: 14px; padding: 16px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
+              <span class="badge-indigo">Task ${exIdx + 1} of 3: Form a ${escapeHtml(task.label)}</span>
+              <span style="font-size: 12px; color: var(--text-muted);">${built.length} / ${task.words.length} words placed</span>
+            </div>
+
+            <!-- Answer Drop Zone -->
+            <div class="drop-zone ${isRight ? "is-correct" : isDone ? "is-wrong" : ""}">
+              ${built.length === 0
+                ? `<span style="font-size: 14px; color: #94a3b8;">Tap the word chips below to build your sentence here...</span>`
+                : built.map((tok, i) => `
+                    <button type="button" class="tile-btn tile-placed" onclick="removeHitToken(${topic.id}, ${exIdx}, ${i})">
+                      ${escapeHtml(tok.text)}
+                    </button>
+                  `).join("")
+              }
+            </div>
+
+            ${isDone ? `
+              <div style="padding: 10px 14px; border-radius: 10px; margin-bottom: 12px; font-size: 14px; font-weight: 700; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+                background: ${isRight ? "var(--emerald-soft)" : "var(--rose-soft)"};
+                color: ${isRight ? "#065f46" : "#9f1239"};
+                border: 1px solid ${isRight ? "#6ee7b7" : "#fda4af"};">
+                <span>${isRight ? "🎉 Great job! Your sentence is 100% correct!" : "Almost! Check the capital letter start, word order, and full stop (.) at the end."}</span>
+                ${isRight ? `<button type="button" class="btn btn-emerald btn-sm" onclick="speakText('${escapeHtml(targetStr)}')">🔊 Listen</button>` : ""}
+              </div>
+            ` : ""}
+
+            <p style="font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px;">
+              Shuffled Word Chips (Tap to add):
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              ${pool.map((tok, i) => `
+                <button type="button" class="tile-btn tile-pool" onclick="pickHitToken(${topic.id}, ${exIdx}, ${i})">
+                  ${escapeHtml(tok.text)}
+                </button>
+              `).join("")}
+            </div>
+
+            <div style="margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border-light); display: flex; flex-wrap: wrap; gap: 8px;">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="undoHitToken(${topic.id}, ${exIdx})" ${built.length === 0 ? "disabled" : ""}>
+                Undo
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="clearHitTask(${topic.id}, ${exIdx})">
+                Clear
+              </button>
+              <button type="button" class="btn btn-amber btn-sm" onclick="hintHitTask(${topic.id}, ${exIdx})">
+                💡 Hint (Next Word)
+              </button>
+              ${exIdx < 2 ? `
+                <button type="button" class="btn btn-teal btn-sm" style="margin-left: auto;" onclick="selectHitTask(${topic.id}, ${exIdx + 1})">
+                  Next Sentence (${exIdx + 2}/3) &rarr;
+                </button>
+              ` : ""}
+            </div>
+          </div>
+
+          <div class="stage-footer-nav">
+            <button type="button" class="btn btn-secondary" onclick="goToStage(2)">&larr; Previous Stage</button>
+            <button type="button" class="btn btn-primary" onclick="goToStage(4)">Continue to Next Stage &rarr;</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectHitTask(tId, idx) {
+      state.hitExIdx[tId] = idx;
+      saveState();
+      renderStage4HitWords(TOPICS[state.topicIndex], document.getElementById("stageContent"));
+    }
+
+    function pickHitToken(tId, exIdx, poolIdx) {
+      const key = `${tId}_${exIdx}`;
+      const [tok] = state.hitPool[key].splice(poolIdx, 1);
+      state.hitBuilt[key].push(tok);
+      saveState();
+      renderStage4HitWords(TOPICS[state.topicIndex], document.getElementById("stageContent"));
+    }
+
+    function removeHitToken(tId, exIdx, builtIdx) {
+      const key = `${tId}_${exIdx}`;
+      const [tok] = state.hitBuilt[key].splice(builtIdx, 1);
+      state.hitPool[key].push(tok);
+      saveState();
+      renderStage4HitWords(TOPICS[state.topicIndex], document.getElementById("stageContent"));
+    }
+
+    function undoHitToken(tId, exIdx) {
+      const key = `${tId}_${exIdx}`;
+      if (state.hitBuilt[key].length > 0) {
+        const tok = state.hitBuilt[key].pop();
+        state.hitPool[key].push(tok);
+        saveState();
+        renderStage4HitWords(TOPICS[state.topicIndex], document.getElementById("stageContent"));
+      }
+    }
+
+    function clearHitTask(tId, exIdx) {
+      const key = `${tId}_${exIdx}`;
+      delete state.hitPool[key];
+      delete state.hitBuilt[key];
+      saveState();
+      renderStage4HitWords(TOPICS[state.topicIndex], document.getElementById("stageContent"));
+    }
+
+    function hintHitTask(tId, exIdx) {
+      const key = `${tId}_${exIdx}`;
+      const targetWords = TOPICS[tId].hitWords[exIdx].words;
+      const built = state.hitBuilt[key];
+      const pool = state.hitPool[key];
+
+      let okLen = 0;
+      while (okLen < built.length && built[okLen].text === targetWords[okLen]) {
+        okLen++;
+      }
+      if (okLen < built.length) {
+        const wrongTail = built.splice(okLen);
+        pool.push(...wrongTail);
+      }
+      if (okLen < targetWords.length) {
+        const needed = targetWords[okLen];
+        const idx = pool.findIndex(t => t.text === needed);
+        if (idx !== -1) {
+          const [tok] = pool.splice(idx, 1);
+          built.push(tok);
+        }
+      }
+      saveState();
+      renderStage4HitWords(TOPICS[state.topicIndex], document.getElementById("stageContent"));
+    }
+
+    // -------------------------------------------------------------------------
+    // STAGE 5: REARRANGE PARAGRAPH (5 Shuffled Sentences)
+    // -------------------------------------------------------------------------
+    function initRearrange(tId) {
+      if (!state.rearrangeOrder[tId]) {
+        const c = TOPICS[tId].rearrange;
+        // Scramble 5 sentences cleanly
+        state.rearrangeOrder[tId] = [c[2], c[0], c[4], c[1], c[3]];
+      }
+    }
+
+    function renderStage5Rearrange(topic, container) {
+      initRearrange(topic.id);
+      const order = state.rearrangeOrder[topic.id];
+      const correct = topic.rearrange;
+      const checked = Boolean(state.rearrangeChecked[topic.id]);
+      const allRight = order.every((s, i) => s === correct[i]);
+
+      const labels = [
+        "1st — Topic Sentence (Start)",
+        "2nd — Body Detail 1",
+        "3rd — Body Detail 2",
+        "4th — Body Detail 3",
+        "5th — Closing Sentence (End)"
+      ];
+
+      const fullPara = order.join(" ");
+      const wc = countWords(fullPara);
+
+      container.innerHTML = `
+        <div class="card">
+          <span class="badge-indigo">Stage 5 of 6</span>
+          <h3 style="font-size: 20px; font-weight: 800; margin-top: 6px;">Rearrange Paragraph: ${escapeHtml(topic.title)}</h3>
+          <p style="font-size: 14px; color: var(--text-muted); margin: 4px 0 16px;">
+            Use the <strong>Move Up (▲)</strong> and <strong>Move Down (▼)</strong> buttons to put these 5 sentences in logical paragraph order.
+          </p>
+
+          <div>
+            ${order.map((sent, i) => {
+              const isPosOk = sent === correct[i];
+              let rowCls = "rearrange-row";
+              if (checked) rowCls += isPosOk ? " row-correct" : " row-wrong";
+              return `
+                <div class="${rowCls}">
+                  <div style="display: flex; align-items: flex-start; gap: 10px;">
+                    <span class="topic-num-pill" style="background: var(--primary); color: #fff; margin-top: 2px;">${i + 1}</span>
+                    <div>
+                      <div style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--text-muted);">
+                        ${labels[i]}
+                        ${checked ? (isPosOk ? `<span style="color: var(--emerald); margin-left: 6px;">✓ Right spot</span>` : `<span style="color: var(--rose); margin-left: 6px;">✗ Move this</span>`) : ""}
+                      </div>
+                      <p style="font-size: 14px; font-weight: 600; margin-top: 3px;">${escapeHtml(sent)}</p>
+                    </div>
+                  </div>
+                  <div class="rearrange-arrows">
+                    <button type="button" class="arrow-btn" onclick="moveRearrange(${topic.id}, ${i}, -1)" ${i === 0 ? "disabled" : ""} aria-label="Move Up">▲</button>
+                    <button type="button" class="arrow-btn" onclick="moveRearrange(${topic.id}, ${i}, 1)" ${i === order.length - 1 ? "disabled" : ""} aria-label="Move Down">▼</button>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px;">
+            <button type="button" class="btn btn-teal" onclick="checkRearrange(${topic.id})">Check Order</button>
+            <button type="button" class="btn btn-amber" onclick="showRearrangeModel(${topic.id})">Show Model Answer</button>
+            <button type="button" class="btn btn-secondary" onclick="resetRearrange(${topic.id})">↺ Scramble Again</button>
+          </div>
+
+          ${checked ? `
+            <div style="margin-top: 16px; padding: 16px; border-radius: 12px; background: ${allRight ? "#064e3b" : "var(--amber-soft)"}; color: ${allRight ? "#ffffff" : "#78350f"}; border: 1px solid ${allRight ? "#059669" : "#fcd34d"};">
+              ${allRight ? `
+                <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px;">
+                  <strong style="color: #6ee7b7;">🎉 Perfect Paragraph! (${wc} words — right in the 35–45 word goal!)</strong>
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="speakText('${escapeHtml(fullPara)}')">🔊 Listen</button>
+                </div>
+                <p style="font-size: 15px; line-height: 1.65;">${escapeHtml(fullPara)}</p>
+              ` : `
+                <p style="font-size: 14px; font-weight: 700;">Not quite yet! Put the general introduction first (1st), details in the middle (2nd–4th), and the final thought last (5th).</p>
+              `}
+            </div>
+          ` : ""}
+
+          <div class="stage-footer-nav">
+            <button type="button" class="btn btn-secondary" onclick="goToStage(3)">&larr; Previous Stage</button>
+            <button type="button" class="btn btn-primary" onclick="goToStage(5)">Continue to Next Stage &rarr;</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function moveRearrange(tId, idx, delta) {
+      const arr = state.rearrangeOrder[tId];
+      const next = idx + delta;
+      if (next < 0 || next >= arr.length) return;
+      [arr[idx], arr[next]] = [arr[next], arr[idx]];
+      state.rearrangeChecked[tId] = false;
+      saveState();
+      renderStage5Rearrange(TOPICS[state.topicIndex], document.getElementById("stageContent"));
+    }
+
+    function checkRearrange(tId) {
+      state.rearrangeChecked[tId] = true;
+      saveState();
+      renderStage5Rearrange(TOPICS[state.topicIndex], document.getElementById("stageContent"));
+    }
+
+    function showRearrangeModel(tId) {
+      state.rearrangeOrder[tId] = [...TOPICS[tId].rearrange];
+      state.rearrangeChecked[tId] = true;
+      saveState();
+      renderStage5Rearrange(TOPICS[state.topicIndex], document.getElementById("stageContent"));
+    }
+
+    function resetRearrange(tId) {
+      delete state.rearrangeOrder[tId];
+      state.rearrangeChecked[tId] = false;
+      saveState();
+      renderStage5Rearrange(TOPICS[state.topicIndex], document.getElementById("stageContent"));
+    }
+
+    // -------------------------------------------------------------------------
+    // STAGE 6: WRITING AREA & SMART DIAGNOSTIC FEEDBACK
+    // -------------------------------------------------------------------------
+    function renderStage6Writing(topic, container) {
+      const draft = state.drafts[topic.id] !== undefined
+        ? state.drafts[topic.id]
+        : (state.portfolio[topic.id]?.text || "");
+      const showStarters = Boolean(state.showStarters[topic.id]);
+      const showSample = Boolean(state.showSampleAnswer && state.showSampleAnswer[topic.id]);
+      const sampleText = topic.rearrange.join(" ");
+      const sampleWc = countWords(sampleText);
+      const wc = countWords(draft);
+      const meter = getMeterInfo(wc);
+
+      container.innerHTML = `
+        <div class="card">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px;">
+            <div>
+              <span class="badge-saved">Stage 6 of 6 • Final Step</span>
+              <h3 style="font-size: 21px; font-weight: 800; margin-top: 6px;">Write Your Paragraph: ${escapeHtml(topic.title)}</h3>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <button type="button" class="btn btn-amber btn-sm" onclick="toggleStarters(${topic.id})">
+                ${showStarters ? "Hide Sentence Starters" : "💡 Show Sentence Starters"}
+              </button>
+              <button type="button" class="btn btn-teal btn-sm" onclick="toggleSampleAnswer(${topic.id})">
+                ${showSample ? "Hide Sample Answer" : "📄 Show Sample Answer"}
+              </button>
+            </div>
+          </div>
+
+          <div style="background: var(--primary-soft); border: 1px solid #c7d2fe; border-radius: 12px; padding: 12px 14px; font-size: 14px; color: #1e1b4b; margin-bottom: 14px;">
+            <strong>Task:</strong> ${escapeHtml(topic.prompt)}
+          </div>
+
+          ${showStarters ? `
+            <div style="background: var(--amber-soft); border: 1px solid #fde68a; border-radius: 12px; padding: 12px 14px; margin-bottom: 14px;">
+              <p style="font-size: 12px; font-weight: 800; text-transform: uppercase; color: #78350f; margin-bottom: 6px;">Sentence Starters:</p>
+              <ul style="padding-left: 18px; font-size: 13px; color: #78350f;">
+                ${topic.starters.map(s => `<li style="margin-bottom: 3px;">${escapeHtml(s)}</li>`).join("")}
+              </ul>
+            </div>
+          ` : ""}
+
+          ${showSample ? `
+            <div class="sample-answer-panel">
+              <div class="sample-answer-header">
+                <span class="badge-saved" style="background: #ccfbf1; color: #115e59;">
+                  ${sampleWc} words &bull; Model Answer
+                </span>
+                <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="speakText('${escapeHtml(sampleText)}')">
+                    🔊 Listen
+                  </button>
+                  <button type="button" class="btn btn-teal btn-sm" onclick="copySampleToDraft(${topic.id})">
+                    Copy to Draft
+                  </button>
+                </div>
+              </div>
+              <p class="sample-answer-text">${escapeHtml(sampleText)}</p>
+            </div>
+          ` : ""}
+
+          <div style="margin-bottom: 12px;">
+            <p style="font-size: 12px; font-weight: 800; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px;">
+              Word Bank Chips (Tap a word to insert it; used words turn green):
+            </p>
+            <div id="vocabChipsContainer" style="display: flex; flex-wrap: wrap; gap: 6px;">
+              ${renderVocabChipsHtml(topic, draft)}
+            </div>
+          </div>
+
+          <textarea id="writingTextarea" class="writing-textarea"
+            oninput="onDraftChange(${topic.id}, this.value)"
+            placeholder="Start with a capital letter and write 4 or 5 simple sentences (35–45 words)...">${escapeHtml(draft)}</textarea>
+
+          <!-- Live Color-Coded 35–45 Word Counter -->
+          <div id="wordMeterBox" class="word-meter ${meter.cls}">
+            <div>
+              <strong id="wordMeterNum" style="font-size: 18px;">${wc}</strong>
+              <span id="wordMeterText" style="font-size: 13px; font-weight: 700; margin-left: 6px;">${meter.label}</span>
+            </div>
+            <div class="meter-track">
+              <div id="wordMeterFill" class="meter-fill" style="width: ${Math.min(100, Math.round((wc / 45) * 100))}%; background: ${meter.bar};"></div>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px;">
+            <button type="button" class="btn btn-primary" onclick="checkMyParagraph(${topic.id})">
+              ✓ Check My Paragraph
+            </button>
+            <button type="button" class="btn btn-emerald" onclick="saveParagraphToPortfolio(${topic.id})">
+              ★ Save to My Portfolio
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="readDraftAloud()">
+              🔊 Listen
+            </button>
+          </div>
+
+          <div id="diagnosticBox" class="hidden" style="margin-top: 16px;"></div>
+
+          <div class="stage-footer-nav">
+            <button type="button" class="btn btn-secondary" onclick="goToStage(4)">&larr; Previous Stage</button>
+            <button type="button" class="btn btn-teal" onclick="nextTopic()">Next Topic &rarr;</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderVocabChipsHtml(topic, text) {
+      return topic.vocab.map(v => {
+        const clean = v.word.split("/")[0].trim();
+        const used = new RegExp(`\\b${clean.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i").test(text);
+        return `
+          <button type="button" class="vocab-chip-btn ${used ? "used" : ""}"
+            onclick="insertChipWord(${topic.id}, '${escapeHtml(clean)}')">
+            ${used ? "✓ " : "+ "}${escapeHtml(v.word)}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function getMeterInfo(wc) {
+      if (wc === 0) return { cls: "meter-neutral", label: "words — Goal: 35 to 45 words", bar: "#94a3b8" };
+      if (wc < 35) return { cls: "meter-low", label: `words — Add ${35 - wc} more word${35 - wc === 1 ? "" : "s"} to reach 35–45 words.`, bar: "#f59e0b" };
+      if (wc <= 45) return { cls: "meter-good", label: "words — Great length! Right inside the 35–45 word goal!", bar: "#10b981" };
+      return { cls: "meter-high", label: `words — Remove ${wc - 45} word${wc - 45 === 1 ? "" : "s"} to stay within 35–45 words.`, bar: "#f43f5e" };
+    }
+
+    function onDraftChange(tId, val) {
+      state.drafts[tId] = val;
+      saveState();
+
+      const wc = countWords(val);
+      const meter = getMeterInfo(wc);
+      const box = document.getElementById("wordMeterBox");
+      const num = document.getElementById("wordMeterNum");
+      const txt = document.getElementById("wordMeterText");
+      const fill = document.getElementById("wordMeterFill");
+
+      if (box && num && txt && fill) {
+        box.className = `word-meter ${meter.cls}`;
+        num.textContent = wc;
+        txt.textContent = meter.label;
+        fill.style.width = `${Math.min(100, Math.round((wc / 45) * 100))}%`;
+        fill.style.background = meter.bar;
+      }
+
+      const chips = document.getElementById("vocabChipsContainer");
+      if (chips) {
+        chips.innerHTML = renderVocabChipsHtml(TOPICS[tId], val);
+      }
+    }
+
+    function insertChipWord(tId, word) {
+      const ta = document.getElementById("writingTextarea");
+      if (!ta) return;
+      const cur = ta.value;
+      const space = cur.length > 0 && !/\s$/.test(cur) ? " " : "";
+      const next = cur + space + word;
+      ta.value = next;
+      ta.focus();
+      onDraftChange(tId, next);
+    }
+
+    function toggleStarters(tId) {
+      state.showStarters[tId] = !state.showStarters[tId];
+      saveState();
+      renderStage6Writing(TOPICS[state.topicIndex], document.getElementById("stageContent"));
+    }
+
+    function toggleSampleAnswer(tId) {
+      if (!state.showSampleAnswer) state.showSampleAnswer = {};
+      state.showSampleAnswer[tId] = !state.showSampleAnswer[tId];
+      saveState();
+      renderStage6Writing(TOPICS[state.topicIndex], document.getElementById("stageContent"));
+    }
+
+    function copySampleToDraft(tId) {
+      const sampleText = TOPICS[tId].rearrange.join(" ");
+      state.drafts[tId] = sampleText;
+      saveState();
+      renderStage6Writing(TOPICS[state.topicIndex], document.getElementById("stageContent"));
+      showToast("Sample answer copied to your draft!", "success");
+    }
+
+    function readDraftAloud() {
+      const ta = document.getElementById("writingTextarea");
+      if (!ta || !ta.value.trim()) {
+        showToast("Write a few words first to listen!", "info");
+        return;
+      }
+      speakText(ta.value.trim());
+    }
+
+    function checkMyParagraph(tId) {
+      const topic = TOPICS[tId];
+      const text = (state.drafts[tId] || "").trim();
+      const box = document.getElementById("diagnosticBox");
+
+      if (!text) {
+        box.classList.remove("hidden");
+        box.innerHTML = `<div class="example-wrong"><strong>Please write your paragraph in the box above first!</strong></div>`;
+        return;
+      }
+
+      const wc = countWords(text);
+      const startsCap = /^[A-Z]/.test(text);
+      const endsStop = /[.!?]$/.test(text);
+      const badAfterStop = text.match(/[.!?]\s+[a-z]/g);
+      const allCapsAfterStop = !badAfterStop || badAfterStop.length === 0;
+      const smallI = text.match(/(?:^|\s)i(?:\s|[.,!?']|$)/g);
+      const allCapI = !smallI || smallI.length === 0;
+      const sentences = text.split(/[.!?]+/).filter(s => s.trim().length > 0);
+      const sentenceCount = sentences.length;
+
+      const usedVocab = [];
+      topic.vocab.forEach(v => {
+        const parts = v.word.split("/").map(p => p.trim());
+        if (parts.some(p => new RegExp(`\\b${p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i").test(text))) {
+          usedVocab.push(v.word);
+        }
+      });
+
+      const items = [
+        {
+          ok: wc >= 35 && wc <= 45,
+          title: `Word Count (35–45 words): ${wc} words`,
+          detail: wc >= 35 && wc <= 45 ? "Perfect! Right inside the 35–45 word target." : wc < 35 ? `Add ${35 - wc} more word(s).` : `Shorten by ${wc - 45} word(s).`
+        },
+        {
+          ok: startsCap,
+          title: "Starting Capital Letter",
+          detail: startsCap ? "Great! Your paragraph starts with a capital letter." : "Capitalize the very first letter of your paragraph."
+        },
+        {
+          ok: endsStop && allCapsAfterStop,
+          title: `Full Stops & Sentence Capitals (${sentenceCount} sentence${sentenceCount === 1 ? "" : "s"} found)`,
+          detail: (endsStop && allCapsAfterStop) ? "All sentences start with a capital letter and end with proper punctuation." : "Make sure every sentence ends with a full stop (.) and the next sentence starts with a capital letter."
+        },
+        {
+          ok: allCapI,
+          title: "Capital 'I' Check",
+          detail: allCapI ? "Every 'I' is properly capitalized." : "Found a lowercase 'i'. Always write capital 'I'."
+        }
+      ];
+
+      box.classList.remove("hidden");
+      box.innerHTML = `
+        <div style="background: var(--bg-subtle); border: 2px solid #c7d2fe; border-radius: 14px; padding: 16px;">
+          <h4 style="font-size: 16px; font-weight: 800; margin-bottom: 10px;">Diagnostic Feedback</h4>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            ${items.map(it => `
+              <div class="${it.ok ? "example-right" : "example-wrong"}">
+                <strong>${it.ok ? "✓" : "✗"} ${escapeHtml(it.title)}:</strong> ${escapeHtml(it.detail)}
+              </div>
+            `).join("")}
+            <div style="background: var(--teal-soft); border: 1px solid #99f6e4; color: #115e59; padding: 10px; border-radius: 8px; font-size: 13px;">
+              <strong>Topic Vocabulary Used (${usedVocab.length}):</strong>
+              ${usedVocab.length > 0 ? usedVocab.map(escapeHtml).join(", ") : "Try using 3 or more words from the Word Bank above."}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveParagraphToPortfolio(tId) {
+      const text = (state.drafts[tId] || "").trim();
+      if (!text) {
+        showToast("Write your paragraph first before saving!", "warning");
+        return;
+      }
+      const wc = countWords(text);
+      state.portfolio[tId] = {
+        text,
+        wordCount: wc,
+        date: new Date().toLocaleDateString()
+      };
+      state.completedStages[`${tId}_5`] = true;
+      saveState();
+      updateBadges();
+      renderTopicLists();
+      renderWorkshop();
+      showToast(`Saved "${TOPICS[tId].title}" (${wc} words) to My Portfolio!`, "success");
+    }
+
+    // =========================================================================
+    // 7. SKILL BOOSTERS RENDERER
+    // =========================================================================
+    function switchBoosterTab(tab) {
+      state.boosterTab = tab;
+      saveState();
+      const b1 = document.getElementById("boosterBtn-punctuation");
+      const b2 = document.getElementById("boosterBtn-linking");
+      const p1 = document.getElementById("boosterPanel-punctuation");
+      const p2 = document.getElementById("boosterPanel-linking");
+
+      if (tab === "punctuation") {
+        b1.className = "btn btn-primary";
+        b2.className = "btn btn-secondary";
+        p1.classList.remove("hidden");
+        p2.classList.add("hidden");
+      } else {
+        b2.className = "btn btn-primary";
+        b1.className = "btn btn-secondary";
+        p2.classList.remove("hidden");
+        p1.classList.add("hidden");
+      }
+    }
+
+    function renderBoosters() {
+      switchBoosterTab(state.boosterTab || "punctuation");
+
+      document.getElementById("punctuationGrid").innerHTML = PUNCTUATION_ITEMS.map(item => {
+        const st = state.boosterPunc[item.id] || { value: item.broken, status: null };
+        return `
+          <div class="card" style="margin-bottom: 0;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+              <span class="badge-indigo">Sentence #${item.id}</span>
+              ${st.status === "ok" ? `<span class="badge-saved">✓ Fixed</span>` : ""}
+            </div>
+            <p style="font-size: 13px; color: var(--rose); margin-bottom: 8px;">Broken: <code>${escapeHtml(item.broken)}</code></p>
+            <input type="text" id="puncField_${item.id}" value="${escapeHtml(st.value)}"
+              style="width: 100%; min-height: 42px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border-strong); font-size: 14px; margin-bottom: 10px;" />
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="checkPunc(${item.id})">Check</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="revealPunc(${item.id})">Show Answer</button>
+            </div>
+            ${st.status === "ok" ? `<p style="font-size: 12px; font-weight: 700; color: var(--emerald); margin-top: 8px;">✓ Correct!</p>` : ""}
+            ${st.status === "bad" ? `<p style="font-size: 12px; font-weight: 700; color: var(--rose); margin-top: 8px;">✗ Hint: ${escapeHtml(item.hint)}</p>` : ""}
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("linkingGrid").innerHTML = LINKING_ITEMS.map(item => {
+        const picked = state.boosterLink[item.id];
+        return `
+          <div class="card" style="margin-bottom: 0;">
+            <span class="badge-indigo">Exercise #${item.id}</span>
+            <p style="font-size: 15px; font-weight: 600; margin: 10px 0;">
+              ${escapeHtml(item.before)}
+              <span style="padding: 2px 10px; border-radius: 6px; border-bottom: 2px solid var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 800;">
+                ${picked ? escapeHtml(picked) : "____"}
+              </span>
+              ${escapeHtml(item.after)}
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+              ${item.options.map(opt => `
+                <button type="button"
+                  class="btn btn-sm ${picked === opt ? (opt === item.answer ? "btn-emerald" : "btn-amber") : "btn-secondary"}"
+                  onclick="pickLink(${item.id}, '${opt}')">
+                  ${escapeHtml(opt)}
+                </button>
+              `).join("")}
+            </div>
+            ${picked ? `
+              <p style="font-size: 12px; font-weight: 700; margin-top: 8px; color: ${picked === item.answer ? "var(--emerald)" : "var(--rose)"};">
+                ${picked === item.answer ? "✓ Great! " : "✗ Try again. "}${escapeHtml(item.explanation)}
+              </p>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function checkPunc(id) {
+      const item = PUNCTUATION_ITEMS.find(x => x.id === id);
+      const val = document.getElementById(`puncField_${id}`).value.trim().replace(/\s+/g, " ");
+      state.boosterPunc[id] = { value: val, status: val === item.fixed ? "ok" : "bad" };
+      saveState();
+      renderBoosters();
+    }
+
+    function revealPunc(id) {
+      const item = PUNCTUATION_ITEMS.find(x => x.id === id);
+      state.boosterPunc[id] = { value: item.fixed, status: "ok" };
+      saveState();
+      renderBoosters();
+    }
+
+    function pickLink(id, opt) {
+      state.boosterLink[id] = opt;
+      saveState();
+      renderBoosters();
+    }
+
+    // =========================================================================
+    // 8. MY PORTFOLIO RENDERER
+    // =========================================================================
+    function renderPortfolio() {
+      const grid = document.getElementById("portfolioGrid");
+      grid.innerHTML = TOPICS.map((t, i) => {
+        const entry = state.portfolio[t.id];
+        if (!entry) {
+          return `
+            <div class="card" style="margin-bottom: 0; border-style: dashed;">
+              <span class="badge-indigo">Topic ${i + 1}</span>
+              <h3 style="font-size: 17px; font-weight: 800; margin-top: 6px;">${escapeHtml(t.title)}</h3>
+              <p style="font-size: 13px; color: var(--text-muted); margin: 6px 0 12px;">Not saved yet.</p>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="jumpToTopicWrite(${i}, false)">Start Topic &rarr;</button>
+            </div>
+          `;
+        }
+
+        const inRange = entry.wordCount >= 35 && entry.wordCount <= 45;
+        return `
+          <div class="card" style="margin-bottom: 0;">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <span class="badge-indigo">Topic ${i + 1} &bull; ${escapeHtml(entry.date || "")}</span>
+              <span class="${inRange ? "badge-saved" : "goal-pill"}">${entry.wordCount} words</span>
+            </div>
+            <h3 style="font-size: 18px; font-weight: 800; margin: 8px 0;">${escapeHtml(t.title)}</h3>
+            <p style="background: var(--bg-cream); border: 1px solid var(--border-light); border-radius: 10px; padding: 12px; font-size: 14px; line-height: 1.6; margin-bottom: 12px;">
+              ${escapeHtml(entry.text)}
+            </p>
+            <div class="no-print" style="display: flex; flex-wrap: wrap; gap: 6px;">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="jumpToTopicWrite(${i}, true)">Edit</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="copySinglePortfolio(${t.id})">Copy</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="deletePortfolioItem(${t.id})">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function jumpToTopicWrite(idx, goWrite) {
+      state.topicIndex = idx;
+      state.stageIndex = goWrite ? 5 : 0;
+      switchMode("workshop");
+      renderTopicLists();
+    }
+
+    function copySinglePortfolio(tId) {
+      const e = state.portfolio[tId];
+      if (e) copyText(`${TOPICS[tId].title}\n${e.text}`);
+    }
+
+    function copyAllPortfolio() {
+      const ids = Object.keys(state.portfolio);
+      if (ids.length === 0) {
+        showToast("No saved paragraphs to copy yet!", "warning");
+        return;
+      }
+      const all = ids.map(id => `${TOPICS[id].title} (${state.portfolio[id].wordCount} words):\n${state.portfolio[id].text}`).join("\n\n");
+      copyText(all);
+    }
+
+    function deletePortfolioItem(tId) {
+      delete state.portfolio[tId];
+      saveState();
+      updateBadges();
+      renderTopicLists();
+      renderPortfolio();
+      showToast("Paragraph removed from portfolio.", "info");
+    }
+
+    // =========================================================================
+    // 8.5 TECHNICAL VOCABULARY SENTENCE WRITING
+    // =========================================================================
+    const TECH_VOCAB = [
+      {
+        id: "micrometer",
+        word: "Micrometer",
+        match: "micrometer",
+        pos: "Noun",
+        meaning: "A tool that measures very small sizes.",
+        starter: "The worker uses a micrometer to ...",
+        example: "The technician uses a micrometer to measure the metal rod."
+      },
+      {
+        id: "punch",
+        word: "punch",
+        match: "punch",
+        pos: "Noun / Verb",
+        meaning: "A metal tool used to make a small mark or hole.",
+        starter: "He uses a punch to ...",
+        example: "The worker uses a punch to mark the steel plate."
+      },
+      {
+        id: "measurement",
+        word: "measurement",
+        match: "measurement",
+        pos: "Noun",
+        meaning: "The exact size, length, or amount of something.",
+        starter: "The measurement is ...",
+        example: "I write the measurement in my notebook."
+      },
+      {
+        id: "precision",
+        word: "precision",
+        match: "precision",
+        pos: "Noun",
+        meaning: "Doing work very carefully and exactly.",
+        starter: "Good work needs precision ...",
+        example: "Workshop tasks need high precision every day."
+      },
+      {
+        id: "precise",
+        word: "precise",
+        match: "precise",
+        pos: "Adjective",
+        meaning: "Very exact and correct.",
+        starter: "This tool is very precise ...",
+        example: "The digital caliper gives a precise number."
+      },
+      {
+        id: "vise",
+        word: "vise",
+        match: "vise",
+        pos: "Noun",
+        meaning: "A strong clamp that holds a part tightly on a table.",
+        starter: "The vise holds the ...",
+        example: "The vise holds the metal pipe firmly."
+      },
+      {
+        id: "forklift",
+        word: "forklift",
+        match: "forklift",
+        pos: "Noun",
+        meaning: "A small truck that lifts and moves heavy boxes.",
+        starter: "The forklift moves the ...",
+        example: "The driver uses a forklift to move heavy pallets."
+      },
+      {
+        id: "graduations",
+        word: "graduations",
+        match: "graduations",
+        pos: "Noun (plural)",
+        meaning: "The small lines and numbers on a measuring tool.",
+        starter: "I can read the graduations on ...",
+        example: "The ruler has clear graduations for easy reading."
+      },
+      {
+        id: "maintenance",
+        word: "maintenance",
+        match: "maintenance",
+        pos: "Noun",
+        meaning: "Checking and caring for machines so they stay safe.",
+        starter: "Regular maintenance keeps the ...",
+        example: "The team does machine maintenance every Friday."
+      },
+      {
+        id: "replacement",
+        word: "replacement",
+        match: "replacement",
+        pos: "Noun",
+        meaning: "A new part that takes the place of a broken one.",
+        starter: "We need a replacement for ...",
+        example: "The broken belt needs a quick replacement."
+      },
+      {
+        id: "surface plate",
+        word: "surface plate",
+        match: "surface plate",
+        pos: "Noun phrase",
+        meaning: "A very flat, heavy table used for checking parts.",
+        starter: "Put the part on the surface plate ...",
+        example: "The inspector puts the steel block on the surface plate."
+      }
+    ];
+
+    function analyzeTechSentence(item, rawText) {
+      const text = (rawText || "").trim();
+      if (!text) return null;
+
+      const startsCap = /^[A-Z]/.test(text);
+      const endsStop = /[.!?]$/.test(text);
+      const escaped = item.match.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const hasWord = new RegExp(`\\b${escaped}\\b`, "i").test(text);
+      const wc = countWords(text);
+      const hasStructure = wc >= 4;
+
+      const checks = [
+        {
+          ok: startsCap,
+          label: startsCap ? "Starts with a CAPITAL letter." : "Start your sentence with a CAPITAL letter (A–Z)."
+        },
+        {
+          ok: endsStop,
+          label: endsStop ? "Ends with a full stop (.)." : "Add a full stop (.) at the end of your sentence."
+        },
+        {
+          ok: hasWord,
+          label: hasWord ? `Uses the target word "${item.word}".` : `Include the target word "${item.word}" in your sentence.`
+        },
+        {
+          ok: hasStructure,
+          label: hasStructure
+            ? `Good simple sentence length (${wc} words).`
+            : `Too short (${wc} word${wc === 1 ? "" : "s"}). Write at least 4 words (Subject + Verb + Object).`
+        }
+      ];
+
+      return {
+        allOk: startsCap && endsStop && hasWord && hasStructure,
+        checks
+      };
+    }
+
+    function getTechCompletedCount() {
+      let done = 0;
+      TECH_VOCAB.forEach(item => {
+        const res = analyzeTechSentence(item, (state.techSentences || {})[item.id] || "");
+        if (res && res.allOk) done++;
+      });
+      return done;
+    }
+
+    function updateTechProgressUI() {
+      const done = getTechCompletedCount();
+      const total = TECH_VOCAB.length;
+      const pct = Math.round((done / total) * 100);
+      const lbl = document.getElementById("techProgressLabel");
+      const fill = document.getElementById("techProgressFill");
+      const badge = document.getElementById("techCountBadge");
+      if (lbl) lbl.textContent = `${done} of ${total} sentences completed`;
+      if (fill) fill.style.width = `${pct}%`;
+      if (badge) badge.textContent = `${done}/${total}`;
+    }
+
+    function renderTechSentences() {
+      const grid = document.getElementById("techVocabGrid");
+      if (!grid) return;
+
+      grid.innerHTML = TECH_VOCAB.map((item, idx) => {
+        const val = (state.techSentences && state.techSentences[item.id]) || "";
+        const isChecked = Boolean(state.techChecked && state.techChecked[item.id]);
+        const showEx = Boolean(state.techShowExample && state.techShowExample[item.id]);
+        const analysis = isChecked ? analyzeTechSentence(item, val) : null;
+        const cardOk = analysis && analysis.allOk;
+
+        return `
+          <div class="tech-card ${cardOk ? "tech-card-ok" : ""}">
+            <div class="tech-word-header">
+              <div>
+                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                  <span class="badge-indigo">#${idx + 1}</span>
+                  <h3 style="font-size: 18px; font-weight: 800; color: var(--primary);">${escapeHtml(item.word)}</h3>
+                  <span class="tech-pos-badge">${escapeHtml(item.pos)}</span>
+                  ${cardOk ? `<span class="badge-saved">✓ Great!</span>` : ""}
+                </div>
+                <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">${escapeHtml(item.meaning)}</p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm no-print" onclick="speakText('${escapeHtml(item.word)}')" title="Listen to word">
+                🔊 Word
+              </button>
+            </div>
+
+            <input
+              type="text"
+              class="tech-input"
+              id="techInput_${item.id}"
+              value="${escapeHtml(val)}"
+              oninput="onTechInput('${item.id}', this.value)"
+              placeholder="Write a simple sentence with '${escapeHtml(item.word)}'..."
+            />
+
+            <div class="no-print" style="display: flex; flex-wrap: wrap; gap: 6px;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="checkTechSentence('${item.id}')">✓ Check</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="speakTechDraft('${item.id}')">🔊 Listen</button>
+              <button type="button" class="btn btn-amber btn-sm" onclick="toggleTechExample('${item.id}')">
+                ${showEx ? "Hide Example" : "💡 Show Example"}
+              </button>
+            </div>
+
+            ${showEx ? `
+              <div class="tech-example-panel">
+                <div><strong>Starter:</strong> ${escapeHtml(item.starter)}</div>
+                <div style="margin-top: 4px;"><strong>Model:</strong> <em>"${escapeHtml(item.example)}"</em>
+                  <button type="button" class="btn btn-secondary btn-sm no-print" style="min-height: 28px; padding: 2px 8px; margin-left: 6px;" onclick="speakText('${escapeHtml(item.example)}')">▶</button>
+                </div>
+              </div>
+            ` : ""}
+
+            ${isChecked && analysis ? `
+              <div class="tech-checks">
+                ${analysis.checks.map(c => `
+                  <div class="tech-check-item ${c.ok ? "tech-check-ok" : "tech-check-bad"}">
+                    ${c.ok ? "✓" : "✗"} ${escapeHtml(c.label)}
+                  </div>
+                `).join("")}
+              </div>
+            ` : (isChecked ? `<div class="tech-check-item tech-check-bad">✗ Please write a sentence first.</div>` : "")}
+          </div>
+        `;
+      }).join("");
+
+      updateTechProgressUI();
+    }
+
+    function onTechInput(id, val) {
+      if (!state.techSentences) state.techSentences = {};
+      state.techSentences[id] = val;
+      saveState();
+      updateTechProgressUI();
+    }
+
+    function checkTechSentence(id) {
+      if (!state.techChecked) state.techChecked = {};
+      state.techChecked[id] = true;
+      saveState();
+      renderTechSentences();
+    }
+
+    function toggleTechExample(id) {
+      if (!state.techShowExample) state.techShowExample = {};
+      state.techShowExample[id] = !state.techShowExample[id];
+      saveState();
+      renderTechSentences();
+    }
+
+    function speakTechDraft(id) {
+      const val = ((state.techSentences || {})[id] || "").trim();
+      if (!val) {
+        showToast("Write your sentence first to listen!", "info");
+        return;
+      }
+      speakText(val);
+    }
+
+    function checkAllTechSentences() {
+      if (!state.techChecked) state.techChecked = {};
+      TECH_VOCAB.forEach(item => {
+        state.techChecked[item.id] = true;
+      });
+      saveState();
+      renderTechSentences();
+      const done = getTechCompletedCount();
+      showToast(`Checked all 11! ${done} of 11 sentences look great.`, done === TECH_VOCAB.length ? "success" : "info");
+    }
+
+    function copyAllTechSentences() {
+      const lines = [];
+      TECH_VOCAB.forEach((item, i) => {
+        const val = ((state.techSentences || {})[item.id] || "").trim();
+        if (val) lines.push(`${i + 1}. ${item.word}: ${val}`);
+      });
+      if (lines.length === 0) {
+        showToast("No sentences written yet to copy!", "warning");
+        return;
+      }
+      copyText(lines.join("\n"));
+    }
+
+    // =========================================================================
+    // 9. INIT ON WINDOW LOAD
+    // =========================================================================
+    window.onload = function () {
+      loadState();
+      updateBadges();
+      renderTopicLists();
+      switchMode(state.mode || "workshop");
+    };
+  </script>
+</body>
+</html>
